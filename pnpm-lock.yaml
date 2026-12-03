@@ -48,8 +48,8 @@ importers:
         specifier: ^1.9.14
         version: 1.9.14
       vike:
-        specifier: ^0.4.260
-        version: 0.4.260(srvx@0.11.15)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))
+        specifier: ^0.4.271
+        version: 0.4.271(srvx@1.0.8)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))
       vike-solid:
         specifier: workspace:*
         version: link:../../packages/vike-solid
@@ -73,8 +73,8 @@ importers:
         specifier: ^1.9.14
         version: 1.9.14
       vike:
-        specifier: ^0.4.260
-        version: 0.4.260(srvx@0.11.15)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))
+        specifier: ^0.4.271
+        version: 0.4.271(srvx@1.0.8)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))
       vike-solid:
         specifier: workspace:*
         version: link:../../packages/vike-solid
@@ -98,8 +98,8 @@ importers:
         specifier: ^1.9.14
         version: 1.9.14
       vike:
-        specifier: ^0.4.260
-        version: 0.4.260(srvx@0.11.15)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))
+        specifier: ^0.4.271
+        version: 0.4.271(srvx@1.0.8)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))
       vike-solid:
         specifier: workspace:*
         version: link:../../packages/vike-solid
@@ -166,8 +166,8 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
       vike:
-        specifier: ^0.4.260
-        version: 0.4.260(srvx@0.11.15)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))
+        specifier: ^0.4.271
+        version: 0.4.271(srvx@1.0.8)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))
       vite:
         specifier: ^8.1.3
         version: 8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4)
@@ -202,8 +202,8 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
       vike:
-        specifier: ^0.4.260
-        version: 0.4.260(srvx@0.11.15)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))
+        specifier: ^0.4.271
+        version: 0.4.271(srvx@1.0.8)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))
       vike-solid:
         specifier: workspace:*
         version: link:../vike-solid
@@ -841,8 +841,8 @@ packages:
   '@brillout/import@0.2.6':
     resolution: {integrity: sha512-1GUTmADc8trUC1YSW2lp9r6PmwluMoEyHajnE1kxVdbKGD0wJOlq/DvTWMUqLtBDCnQR+n//qgMtz6HwA/lotA==}
 
-  '@brillout/json-serializer@0.5.25':
-    resolution: {integrity: sha512-/Ahv1XIHAYyROWfyOQZxbxmkvM3ef3aMPPzEC0EfkyZUFb88y/nFFwCFvYUjE20MGoF8/9Z1jIy7ihkpkE+maw==}
+  '@brillout/json-serializer@0.5.27':
+    resolution: {integrity: sha512-D+Pc40tS6mme3dtlQzOD+nqP+yAWHQ+KX7gcJJ3DRs02pbqBh/6FBk/OWkLuNyaI0rgedh4KYla/xCSg0jArEw==}
 
   '@brillout/part-regex@0.1.4':
     resolution: {integrity: sha512-PQy5LfRmIueEfGwhvMedsnj6KulDfxlfvUaTsUchBqA7nTge4C7taG/V6np2uCHVxxE4+cSmwM4COn9aNcMn7g==}
@@ -858,8 +858,8 @@ packages:
     resolution: {integrity: sha512-qtWFnI/tRt3A9+ymdBatCxeyCTJgZNYYqhI9VKmewMEXevEGZoUmV4SWOzSUqkQlOMdn1AEQuDCkqOh/JgfJjQ==}
     hasBin: true
 
-  '@brillout/vite-plugin-server-entry@0.7.19':
-    resolution: {integrity: sha512-XIT5xAB4x3XPTLF+WfXI92zFAcIcYZqkFkYY1tpg7wrsTWMzllRF2Fbnzy8S/Dilsw9y1qJOHUVrmLtNp2/6Yw==}
+  '@brillout/vite-plugin-server-entry@0.7.24':
+    resolution: {integrity: sha512-n2kylnpZ8xPUS4OwWes1B5lk6XxeUKYg/ZC2rGMkUT/1WHrRuVKSWzxhOT3+wYWPxofttt65yn/p8wmRLi8N+Q==}
 
   '@conventional-changelog/git-client@2.5.1':
     resolution: {integrity: sha512-lAw7iA5oTPWOLjiweb7DlGEMDEvzqzLLa6aWOly2FSZ64IwLE8T458rC+o+WvI31Doz6joM7X2DoNog7mX8r4A==}
@@ -1240,6 +1240,9 @@ packages:
 
   '@jridgewell/sourcemap-codec@1.5.5':
     resolution: {integrity: sha512-cYQ9310grqxueWbl+WuIUIaiUaDcj7WOq5fVhEljNVgRfOUhY9fy2zTvfoqWsnebh8Sl70VScFbICvJnLKB0Og==}
+
+  '@jridgewell/sourcemap-codec@1.6.0':
+    resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
@@ -1757,46 +1760,47 @@ packages:
     resolution: {integrity: sha512-mbCddXd+jm7hfx7w2YU64/Av4/NqqeG3GoRZgxPcgoTxYjhrcfJRw9ULch71SS4G+Q3bOXFhRvPqjguN0Hyp5w==}
     hasBin: true
 
-  '@universal-deploy/netlify@0.2.2':
-    resolution: {integrity: sha512-10JY+1z0aun66IegHhVdOBTgXioI0+hgA0IVc0zgZvm2C7g2eQWpv48wtqCZZsXyUxajKcIlxiYxIuhuRIdfrQ==}
+  '@universal-deploy/netlify@0.2.5':
+    resolution: {integrity: sha512-EA8zY9iU9B2Cdzi38hK+G1aEabQpt7JsNWNUBihi++/mLhyadCixkF3ujVnF9dUEsYZdQZfiEFRX6lsdXgjllw==}
     peerDependencies:
       vite: '>=7.1'
 
-  '@universal-deploy/node@0.1.7':
-    resolution: {integrity: sha512-HxSiVZ2CYGX0M9RFl7cxf7Pfaz+vAA3ZfHJ6Yvflv04Gtyfyus2Z6xGSOluy3c8OxAyVu8fvhoXinU0ziHmaGA==}
+  '@universal-deploy/node@0.1.15':
+    resolution: {integrity: sha512-WzE4yuiktcHDHTQphprJOV4T9wf2r5Bp0CcL+Rn//JkS0tiqGW7CgeEbvs6EYXyksw0mNrTzsICb1FvbzcD6BQ==}
     peerDependencies:
       vite: '>=7.1'
     peerDependenciesMeta:
       vite:
         optional: true
 
-  '@universal-deploy/store@0.2.1':
-    resolution: {integrity: sha512-9CYaStacvufXAaVmaf8dxEVptqpcX5m9+vz1PIlN4gjYKlXfOdbZTuhv2xLwp3mj4jBR2/8VYdF5Vviw9cBYEA==}
+  '@universal-deploy/store@0.3.0':
+    resolution: {integrity: sha512-LMU9X8ReJHv8zonj/Xb3e+/8CwtGCXF8FXOXFkR2QnHLXw3dBN7CUR4wppJtNodpyLau2F6AL5CMGatndqdv8Q==}
     peerDependencies:
       srvx: '*'
     peerDependenciesMeta:
       srvx:
         optional: true
 
-  '@universal-deploy/vite@0.1.10':
-    resolution: {integrity: sha512-fORNv7+cTgWT1iS2ywUvwaxVkn7QCUHwXwZjfEEv9tL//MoTdwmosq7z2vB4tyN8ERGgWKU7MaQN+YNxfg/68g==}
+  '@universal-deploy/vite@0.2.3':
+    resolution: {integrity: sha512-t84tQdNSQjkgbnBeygva18rgMvBe5Obfh4gGXnaah8kcqsEXu/K0WBd2Zu4uaOjQ7VNRSbzSuyo2zYLyPZgSPg==}
     peerDependencies:
       vite: '>=7.1'
     peerDependenciesMeta:
       vite:
         optional: true
 
-  '@universal-middleware/core@0.4.18':
-    resolution: {integrity: sha512-HOyL82N/OtLQCFePXUwIdcx9PLEHfyF2hqoEd037wBpRpH8DkdGMH9TFXS00tpERYvESMm7TKPXayAfroDXKQg==}
+  '@universal-middleware/core@0.7.2':
+    resolution: {integrity: sha512-MFcAC/EzmgzkBZy+CK5I/ViKWHGLC048BHcm9KxTrAUy3czwRY2/oquNZrwvUGBiJLN+PjzoeIMQfYSub+Vefg==}
+    engines: {node: '>=22'}
     peerDependencies:
-      '@cloudflare/workers-types': ^4.20260608.1
+      '@cloudflare/workers-types': ^4 || ^5
       '@hattip/core': ^0.0.49
       '@types/express': ^4 || ^5
-      '@webroute/route': ^0.8.0
-      elysia: ^1.4.28
-      fastify: ^5.8.5
-      h3: ^1.15.11
-      hono: ^4.12.23
+      '@webroute/route': ^0.8
+      elysia: ^1
+      fastify: ^5
+      h3: ^1 || ^2
+      hono: ^4
       srvx: '>=0.8'
     peerDependenciesMeta:
       '@cloudflare/workers-types':
@@ -1818,14 +1822,13 @@ packages:
       srvx:
         optional: true
 
-  '@universal-middleware/express@0.4.26':
-    resolution: {integrity: sha512-zPtCWn4/kObx+Rd7UMpqjb1VP9qDzJEeb/oeN96nZv2b+wHvF9KKck9tftziuzeUYazjYrQ+Ug+aKVC6C7ndUw==}
+  '@universal-middleware/express@0.6.2':
+    resolution: {integrity: sha512-5HwWZmuK+5/POyA4SRLGC6enGJyCPExEkS4EBFaJdCgRWL3krR75TlMmU0b4kD/ZFsKjApMyCsXq9PhEWFoT3A==}
+    engines: {node: '>=22'}
 
-  '@universal-middleware/node@0.1.0':
-    resolution: {integrity: sha512-I03mkOhw0Ka28MtALkpoGJYE8YYSJxmq/iambaqKGXxlFXgLI/VXlw0LmX9iansUzbolNq4hWFMfHyNp2xb4jA==}
-
-  '@universal-middleware/node@0.2.1':
-    resolution: {integrity: sha512-AKeljt63mp66sQP9DHn4aNZZgWW+mD82ysSVlISe/v1opYyIDfqYvuo+BJ3JJvjVzQncxkp/Z4al9q5wEA5FqA==}
+  '@universal-middleware/node@0.2.9':
+    resolution: {integrity: sha512-a1zIvxlYGxCp1jPpkCsytDxGjyFwCevG/xkeGue1kS/NRF3Oxh8iZMQqdq/ojmiNKTVdXyPVJDtZ+8g8tM/FdA==}
+    engines: {node: '>=22'}
 
   '@vikejs/biome-config@2.0.1':
     resolution: {integrity: sha512-kqVIZSWS7WCwTJYSzPnrhq3k+OdsOD67BM+lYtOaxkmoMfmtjz00ckGvFO8PxF8GJGeKTu7S/+pL6YmxC/Ht3Q==}
@@ -1959,8 +1962,8 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  convert-route@1.1.1:
-    resolution: {integrity: sha512-FENJ90K52uyE/qpbjy0i0gbglgKaL50BweqXx2OPaSG/pby2woRrnAdSVcGCdFFVvb/u/UTGqKybohiqcFWCMQ==}
+  convert-route@2.0.0:
+    resolution: {integrity: sha512-AmkhLDhWQhWjniqUxv4s4u50MlDeFFpmdGb8qojEUMGN2VBjHjxrLw2Mgx71PsVvXPgcN32dEJX1qQf70cAqCQ==}
 
   convert-source-map@2.0.0:
     resolution: {integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==}
@@ -2407,6 +2410,9 @@ packages:
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
 
+  magic-string@1.4.5:
+    resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
+
   meow@13.2.0:
     resolution: {integrity: sha512-pxQJQzB6djGPXh08dacEloMFopsOqGVRKFPYvPOt9XDZ1HasbgDZA74CJGreSU4G3Ak7EFJGoiH2auq+yXISgA==}
     engines: {node: '>=18'}
@@ -2526,6 +2532,10 @@ packages:
     resolution: {integrity: sha512-QP88BAKvMam/3NxH6vj2o21R6MjxZUAd6nlwAS/pnGvN9IVLocLHxGYIzFhg6fUQ+5th6P4dv4eW9jX3DSIj7A==}
     engines: {node: '>=12'}
 
+  picomatch@4.0.7:
+    resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
+    engines: {node: '>=12'}
+
   pixelmatch@5.3.0:
     resolution: {integrity: sha512-o8mkY4E/+LNUf6LzX96ht6k6CEDi65k9G2rjMtBe9Oo+VPKSvl+0GKHuH/AlG+GA5LPG/i5hrekkxUc3s2HU+Q==}
     hasBin: true
@@ -2614,8 +2624,9 @@ packages:
     engines: {node: '>=18.0.0', npm: '>=8.0.0'}
     hasBin: true
 
-  rou3@0.8.1:
-    resolution: {integrity: sha512-ePa+XGk00/3HuCqrEnK3LxJW7I0SdNg6EFzKUJG73hMAdDcOUC/i/aSz7LSDwLrGr33kal/rqOGydzwl6U7zBA==}
+  rou3@1.0.0:
+    resolution: {integrity: sha512-ySeaQkSrua+ut9g+65I7FHqOFBaY8tV0FmccXItoq0q21se32Q3u4YiW7/RqXSosWgYJaaKwRHXy3BST9PeCNQ==}
+    engines: {node: '>=20.19.0'}
 
   run-parallel@1.2.0:
     resolution: {integrity: sha512-5l4VyZR86LZ/lDxZTR6jqL8AFE2S0IFLMP26AbjsLVADxHdhB/c0GUsH+y39UfCi3dzz8OlQuPmnaJOMoDHQBA==}
@@ -2626,6 +2637,11 @@ packages:
 
   semver@7.8.5:
     resolution: {integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==}
+    engines: {node: '>=10'}
+    hasBin: true
+
+  semver@7.8.6:
+    resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -2685,8 +2701,8 @@ packages:
   spdx-license-ids@3.0.22:
     resolution: {integrity: sha512-4PRT4nh1EImPbt2jASOKHX7PB7I+e4IWNLvkKFDxNhJlfjbYlleYQh285Z/3mPTHSAK/AvdMmw5BNNuYH8ShgQ==}
 
-  srvx@0.11.15:
-    resolution: {integrity: sha512-iXsux0UcOjdvs0LCMa2Ws3WwcDUozA3JN3BquNXkaFPP7TpRqgunKdEgoZ/uwb1J6xaYHfxtz9Twlh6yzwM6Tg==}
+  srvx@1.0.8:
+    resolution: {integrity: sha512-ngFS/J6St4PJfHRHGjr78xkPPtbyXtdMOLNE4x/XZunEK3OhV7aGUWMHf9WTUEy6wm1U0W4okkd82ZFFWRVQTw==}
     engines: {node: '>=20.16.0'}
     hasBin: true
 
@@ -2728,8 +2744,8 @@ packages:
     resolution: {integrity: sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ==}
     engines: {node: '>=6'}
 
-  tough-cookie@6.0.1:
-    resolution: {integrity: sha512-LktZQb3IeoUWB9lqR5EWTHgW/VTITCXg4D21M+lvybRVdylLrRMnqaIONLVb5mav8vM19m44HIcGq4qASeu2Qw==}
+  tough-cookie@6.1.0:
+    resolution: {integrity: sha512-FTxc8u8Kl2tz0Lat1u8ksvcy8bwHRyEMawwTWybo51JqaC6O7SvfuhAKg+Ld6VqyIe2QRJBzY9HA7y2WyFRT2w==}
     engines: {node: '>=16'}
 
   ts-api-utils@2.5.0:
@@ -2808,13 +2824,13 @@ packages:
   validate-npm-package-license@3.0.4:
     resolution: {integrity: sha512-DpKm2Ui/xN7/HQKCtpZxoRWBhZ9Z0kqtygG8XCgNQ8ZlDnxuQmWhj566j8fN4Cu3/JmbhsDo7fcAJq4s9h27Ew==}
 
-  vike@0.4.260:
-    resolution: {integrity: sha512-9HMYNO3ZZw21W/FpP6eqgRd+yz+fgRW16KGhrG2BlYjW23gAZTGx4vtx8sDQXRKKnspSsQsUSA2POsJqfxEZ2g==}
+  vike@0.4.271:
+    resolution: {integrity: sha512-ZT/jUs8S7JLFdSUln2Qy3tEwn7N2sgULH75HQCBmf9AtiOrTTOf1ZyMNogHNXKpCiphcpQPEOZQYjzYqpaNOUw==}
     engines: {node: '>=20.19.0'}
     hasBin: true
     peerDependencies:
       react-streaming: '>=0.3.42'
-      vite: '>=6.3.0'
+      vite: '>=7.1.0'
     peerDependenciesMeta:
       react-streaming:
         optional: true
@@ -2831,8 +2847,8 @@ packages:
       '@testing-library/jest-dom':
         optional: true
 
-  vite-plugin-wrapper@0.1.0:
-    resolution: {integrity: sha512-orELI9PzoYKFRsI8TP4pTt05rL0oS68u8kJSANpJLZWdYdkqEsjEPrTLG1U/7x5PlACxIebmkbiBPaCg/oPSsw==}
+  vite-plugin-wrapper@0.1.1:
+    resolution: {integrity: sha512-hbY5eLvv9YZ+SWLJ6wQRunzDCSiN59WuzBgYlhbiQSD2seDiUfmfuaSGBS07oPpA5+RAX2oDV2BGyusfKNcZcQ==}
     peerDependencies:
       vite: '>=7'
 
@@ -3659,7 +3675,7 @@ snapshots:
 
   '@brillout/import@0.2.6': {}
 
-  '@brillout/json-serializer@0.5.25': {}
+  '@brillout/json-serializer@0.5.27': {}
 
   '@brillout/part-regex@0.1.4': {}
 
@@ -3689,7 +3705,7 @@ snapshots:
       source-map-support: 0.5.21
       strip-ansi: 6.0.1
 
-  '@brillout/vite-plugin-server-entry@0.7.19':
+  '@brillout/vite-plugin-server-entry@0.7.24':
     dependencies:
       '@brillout/import': 0.2.6
       '@brillout/picocolors': 1.0.31
@@ -3923,6 +3939,8 @@ snapshots:
   '@jridgewell/resolve-uri@3.1.2': {}
 
   '@jridgewell/sourcemap-codec@1.5.5': {}
+
+  '@jridgewell/sourcemap-codec@1.6.0': {}
 
   '@jridgewell/trace-mapping@0.3.31':
     dependencies:
@@ -4327,35 +4345,33 @@ snapshots:
     dependencies:
       '@typescript/old': typescript@6.0.3
 
-  '@universal-deploy/netlify@0.2.2(srvx@0.11.15)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))':
+  '@universal-deploy/netlify@0.2.5(srvx@1.0.8)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))':
     dependencies:
-      '@universal-deploy/store': 0.2.1(srvx@0.11.15)
+      '@universal-deploy/store': 0.3.0(srvx@1.0.8)
       vite: 8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4)
     transitivePeerDependencies:
       - srvx
 
-  '@universal-deploy/node@0.1.7(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))':
+  '@universal-deploy/node@0.1.15(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))':
     dependencies:
-      '@universal-deploy/store': 0.2.1(srvx@0.11.15)
+      '@universal-deploy/store': 0.3.0(srvx@1.0.8)
       magic-string: 0.30.21
-      srvx: 0.11.15
+      srvx: 1.0.8
     optionalDependencies:
       vite: 8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4)
 
-  '@universal-deploy/store@0.2.1(srvx@0.11.15)':
-    dependencies:
-      rou3: 0.8.1
+  '@universal-deploy/store@0.3.0(srvx@1.0.8)':
     optionalDependencies:
-      srvx: 0.11.15
+      srvx: 1.0.8
 
-  '@universal-deploy/vite@0.1.10(srvx@0.11.15)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))':
+  '@universal-deploy/vite@0.2.3(srvx@1.0.8)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))':
     dependencies:
-      '@universal-deploy/netlify': 0.2.2(srvx@0.11.15)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))
-      '@universal-deploy/node': 0.1.7(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))
-      '@universal-deploy/store': 0.2.1(srvx@0.11.15)
-      '@universal-middleware/express': 0.4.26(srvx@0.11.15)
+      '@universal-deploy/netlify': 0.2.5(srvx@1.0.8)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))
+      '@universal-deploy/node': 0.1.15(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))
+      '@universal-deploy/store': 0.3.0(srvx@1.0.8)
+      '@universal-middleware/express': 0.6.2(srvx@1.0.8)
       magic-string: 0.30.21
-      rou3: 0.8.1
+      rou3: 1.0.0
     optionalDependencies:
       vite: 8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4)
     transitivePeerDependencies:
@@ -4369,17 +4385,17 @@ snapshots:
       - hono
       - srvx
 
-  '@universal-middleware/core@0.4.18(srvx@0.11.15)':
+  '@universal-middleware/core@0.7.2(srvx@1.0.8)':
     dependencies:
       regexparam: 3.0.0
-      tough-cookie: 6.0.1
+      tough-cookie: 6.1.0
     optionalDependencies:
-      srvx: 0.11.15
+      srvx: 1.0.8
 
-  '@universal-middleware/express@0.4.26(srvx@0.11.15)':
+  '@universal-middleware/express@0.6.2(srvx@1.0.8)':
     dependencies:
-      '@universal-middleware/core': 0.4.18(srvx@0.11.15)
-      '@universal-middleware/node': 0.1.0(srvx@0.11.15)
+      '@universal-middleware/core': 0.7.2(srvx@1.0.8)
+      '@universal-middleware/node': 0.2.9(srvx@1.0.8)
     transitivePeerDependencies:
       - '@cloudflare/workers-types'
       - '@hattip/core'
@@ -4391,23 +4407,9 @@ snapshots:
       - hono
       - srvx
 
-  '@universal-middleware/node@0.1.0(srvx@0.11.15)':
+  '@universal-middleware/node@0.2.9(srvx@1.0.8)':
     dependencies:
-      '@universal-middleware/core': 0.4.18(srvx@0.11.15)
-    transitivePeerDependencies:
-      - '@cloudflare/workers-types'
-      - '@hattip/core'
-      - '@types/express'
-      - '@webroute/route'
-      - elysia
-      - fastify
-      - h3
-      - hono
-      - srvx
-
-  '@universal-middleware/node@0.2.1(srvx@0.11.15)':
-    dependencies:
-      '@universal-middleware/core': 0.4.18(srvx@0.11.15)
+      '@universal-middleware/core': 0.7.2(srvx@1.0.8)
     transitivePeerDependencies:
       - '@cloudflare/workers-types'
       - '@hattip/core'
@@ -4575,7 +4577,7 @@ snapshots:
     dependencies:
       meow: 13.2.0
 
-  convert-route@1.1.1: {}
+  convert-route@2.0.0: {}
 
   convert-source-map@2.0.0: {}
 
@@ -4676,6 +4678,7 @@ snapshots:
       '@esbuild/win32-arm64': 0.27.2
       '@esbuild/win32-ia32': 0.27.2
       '@esbuild/win32-x64': 0.27.2
+    optional: true
 
   escalade@3.2.0: {}
 
@@ -5013,6 +5016,10 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.5.5
 
+  magic-string@1.4.5:
+    dependencies:
+      '@jridgewell/sourcemap-codec': 1.6.0
+
   meow@13.2.0: {}
 
   merge-anything@5.1.7:
@@ -5108,6 +5115,8 @@ snapshots:
   picomatch@2.3.1: {}
 
   picomatch@4.0.4: {}
+
+  picomatch@4.0.7: {}
 
   pixelmatch@5.3.0:
     dependencies:
@@ -5230,7 +5239,7 @@ snapshots:
       '@rollup/rollup-win32-x64-msvc': 4.62.2
       fsevents: 2.3.3
 
-  rou3@0.8.1: {}
+  rou3@1.0.0: {}
 
   run-parallel@1.2.0:
     dependencies:
@@ -5239,6 +5248,8 @@ snapshots:
   semver@6.3.1: {}
 
   semver@7.8.5: {}
+
+  semver@7.8.6: {}
 
   seroval-plugins@1.5.4(seroval@1.5.4):
     dependencies:
@@ -5298,7 +5309,7 @@ snapshots:
 
   spdx-license-ids@3.0.22: {}
 
-  srvx@0.11.15: {}
+  srvx@1.0.8: {}
 
   strip-ansi@6.0.1:
     dependencies:
@@ -5331,7 +5342,7 @@ snapshots:
 
   totalist@3.0.1: {}
 
-  tough-cookie@6.0.1:
+  tough-cookie@6.1.0:
     dependencies:
       tldts: 7.0.28
 
@@ -5427,30 +5438,30 @@ snapshots:
       spdx-correct: 3.2.0
       spdx-expression-parse: 3.0.1
 
-  vike@0.4.260(srvx@0.11.15)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4)):
+  vike@0.4.271(srvx@1.0.8)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4)):
     dependencies:
       '@babel/core': 7.29.7
       '@babel/types': 7.29.7
       '@brillout/import': 0.2.6
-      '@brillout/json-serializer': 0.5.25
+      '@brillout/json-serializer': 0.5.27
       '@brillout/picocolors': 1.0.31
-      '@brillout/vite-plugin-server-entry': 0.7.19
-      '@universal-deploy/store': 0.2.1(srvx@0.11.15)
-      '@universal-deploy/vite': 0.1.10(srvx@0.11.15)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))
-      '@universal-middleware/core': 0.4.18(srvx@0.11.15)
-      '@universal-middleware/node': 0.2.1(srvx@0.11.15)
+      '@brillout/vite-plugin-server-entry': 0.7.24
+      '@universal-deploy/store': 0.3.0(srvx@1.0.8)
+      '@universal-deploy/vite': 0.2.3(srvx@1.0.8)(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))
+      '@universal-middleware/core': 0.7.2(srvx@1.0.8)
+      '@universal-middleware/node': 0.2.9(srvx@1.0.8)
       cac: 6.7.14
-      convert-route: 1.1.1
+      convert-route: 2.0.0
       es-module-lexer: 1.7.0
-      esbuild: 0.27.2
       json5: 2.2.3
-      magic-string: 0.30.21
-      picomatch: 4.0.4
-      semver: 7.8.5
+      magic-string: 1.4.5
+      picomatch: 4.0.7
+      rolldown: 1.1.3
+      semver: 7.8.6
       sirv: 3.0.2
       source-map-support: 0.5.21
       tinyglobby: 0.2.17
-      vite-plugin-wrapper: 0.1.0(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))
+      vite-plugin-wrapper: 0.1.1(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4))
     optionalDependencies:
       vite: 8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4)
     transitivePeerDependencies:
@@ -5478,7 +5489,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  vite-plugin-wrapper@0.1.0(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4)):
+  vite-plugin-wrapper@0.1.1(vite@8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4)):
     dependencies:
       vite: 8.1.3(@types/node@22.19.7)(esbuild@0.27.2)(jiti@2.6.1)(yaml@2.8.4)
 
