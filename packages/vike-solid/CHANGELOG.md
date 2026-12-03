@@ -1,3 +1,17 @@
+## [0.8.9](https://github.com/vikejs/vike-solid/compare/vike-solid@0.8.8...vike-solid@0.8.9) (2026-12-03)
+
+
+### Bug Fixes
+
+* scope `getPageContext()` in `+onAfterRenderClient` to its synchronous code (vikejs/vike[#3759](https://github.com/vikejs/vike-solid/issues/3759)) ([#254](https://github.com/vikejs/vike-solid/issues/254)) ([3bd6675](https://github.com/vikejs/vike-solid/commit/3bd667525b90202881b93b2f8d6b3a5d0118e3b3))
+
+
+### BREAKING CHANGES
+
+* Update Vike to `0.4.271` or above.
+
+
+
 ## [0.8.8](https://github.com/vikejs/vike-solid/compare/vike-solid@0.8.7...vike-solid@0.8.8) (2026-10-19)
 
 
