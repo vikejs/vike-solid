@@ -30,6 +30,10 @@ const onRenderHtml: OnRenderHtmlAsync = async (
 
   const headHtml = getHeadHtml(pageContext);
 
+  const hydrationScript = (generateHydrationScript as (options: { nonce?: string }) => string)({
+    nonce: pageContext.cspNonce ?? undefined,
+  });
+
   const { htmlAttributesString, bodyAttributesString, rootAttributesString } = getTagAttributes(pageContext);
 
   // Keep only what the client-side applies upon navigation, and remove the rest (HTML-only and/or
@@ -42,7 +46,7 @@ const onRenderHtml: OnRenderHtmlAsync = async (
         <meta charset="UTF-8" />
         __VIKE_ASSETS_BEGIN__
         ${headHtml}
-        ${dangerouslySkipEscape(generateHydrationScript())}
+        ${dangerouslySkipEscape(hydrationScript)}
       </head>
       <body${dangerouslySkipEscape(bodyAttributesString)}>
         <div${dangerouslySkipEscape(rootAttributesString)}>${pageHtml}</div>
@@ -70,13 +74,15 @@ async function getPageHtml(pageContext: PageContextServer & PageContextInternal)
     pageContext.userAgent;
 
   if (pageContext.Page) {
+    const nonce = pageContext.cspNonce ?? undefined;
     const streamSetting = resolveStreamSetting(pageContext);
     if (userAgent && isBot(userAgent)) {
-      pageHtml = dangerouslySkipEscape(await renderToStringAsync(() => getPageElement(pageContext)));
+      pageHtml = dangerouslySkipEscape(await renderToStringAsync(() => getPageElement(pageContext), { nonce }));
     } else if (!streamSetting.enable) {
-      pageHtml = dangerouslySkipEscape(renderToString(() => getPageElement(pageContext)));
+      pageHtml = dangerouslySkipEscape(renderToString(() => getPageElement(pageContext), { nonce }));
     } else if (streamSetting.type === "web") {
       pageHtml = renderToStream(() => getPageElement(pageContext), {
+        nonce,
         onCompleteShell(info) {
           pageContext._stream ??= info;
         },
@@ -84,6 +90,7 @@ async function getPageHtml(pageContext: PageContextServer & PageContextInternal)
       stampPipe(pageHtml, "web-stream");
     } else {
       pageHtml = renderToStream(() => getPageElement(pageContext), {
+        nonce,
         onCompleteShell(info) {
           pageContext._stream ??= info;
         },
@@ -145,7 +152,7 @@ function getHeadElementHtml(Head: Head, pageContext: PageContextServer): string 
       </PageContextProvider>
     );
   }
-  const headElementHtml = renderToString(headElement);
+  const headElementHtml = renderToString(headElement, { nonce: pageContext.cspNonce ?? undefined });
   return headElementHtml;
 }
 function isElement(value: unknown): value is JSX.Element {

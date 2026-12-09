@@ -9,6 +9,7 @@ export default {
   passToClient: ["routeParams"],
   stream: true,
   injectScriptsAt: "HTML_STREAM",
+  csp: { nonce: true },
   queryClientConfig: {
     defaultOptions: {
       queries: {

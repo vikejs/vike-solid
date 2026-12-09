@@ -12,10 +12,11 @@ function testRun(cmd: `pnpm run ${"dev" | "preview"}`) {
   const loading = "Loading movies...";
   const titleDefault = "My Vike + Solid App";
   const titleOverriden = "6 Star Wars movies";
-  const titleAsScript = `<script>document.title = "${titleOverriden}"</script>`;
+  const titleAsScript = `>document.title = "${titleOverriden}"</script>`;
   const description = partRegex`<meta ${dataHk} name="description" content="List of 6 Star Wars movies.">`;
   test("HTML (as user)", async () => {
     const html = await fetchAsUser("/");
+    expectNonceOnEveryScript(html);
     expect(html).toContain(content);
     expect(html).toContain(loading);
     expect(html).toContain(titleAsScript);
@@ -25,6 +26,7 @@ function testRun(cmd: `pnpm run ${"dev" | "preview"}`) {
   });
   test("HTML (as bot)", async () => {
     const html = await fetchAsBot("/");
+    expectNonceOnEveryScript(html);
     expect(html).toContain(content);
     expect(html).not.toContain(loading);
     expect(html).not.toContain(titleAsScript);
@@ -40,6 +42,12 @@ function testRun(cmd: `pnpm run ${"dev" | "preview"}`) {
     expect(body).toContain(content);
     await testCounter();
   });
+}
+
+function expectNonceOnEveryScript(html: string) {
+  const nonce = /nonce="([^"]+)"/.exec(html)?.[1];
+  expect(nonce).toBeTruthy();
+  for (const script of html.match(/<script[^>]*>/g)!) expect(script).toContain(`nonce="${nonce}"`);
 }
 
 function getTitle(html: string) {
