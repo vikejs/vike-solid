@@ -1,3 +1,12 @@
+## [0.8.11](https://github.com/vikejs/vike-solid/compare/vike-solid@0.8.10...vike-solid@0.8.11) (2026-12-09)
+
+
+### Bug Fixes
+
+* pass the CSP nonce to Solid's inline scripts ([#267](https://github.com/vikejs/vike-solid/issues/267)) ([6f5ee20](https://github.com/vikejs/vike-solid/commit/6f5ee2099de196a879919999cecd01b3c4aa213d))
+
+
+
 ## [0.8.10](https://github.com/vikejs/vike-solid/compare/vike-solid@0.8.9...vike-solid@0.8.10) (2026-12-09)
 
 
