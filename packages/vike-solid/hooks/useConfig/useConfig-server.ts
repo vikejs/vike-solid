@@ -27,7 +27,7 @@ function useConfig(): (config: ConfigFromHook) => void {
       setPageContextConfigFromHook(config, pageContext);
     } else {
       // <head> already sent to the browser => send DOM-manipulating scripts during HTML streaming
-      apply(config, pageContext._stream!);
+      apply(config, pageContext._stream!, pageContext.cspNonce ?? undefined);
     }
   };
 }
@@ -53,11 +53,11 @@ function setPageContextConfigFromHook(config: ConfigFromHook, pageContext: PageC
   });
 }
 
-function apply(config: ConfigFromHook, stream: Stream) {
+function apply(config: ConfigFromHook, stream: Stream, nonce: string | undefined) {
   const { title } = config;
   if (title) {
     const titleJs = escapeJavaScriptExpression(JSON.stringify(title));
-    const htmlSnippet = `<script>document.title = ${titleJs}</script>`;
+    const htmlSnippet = `<script${nonce ? ` nonce="${nonce}"` : ""}>document.title = ${titleJs}</script>`;
     stream.write(htmlSnippet);
   }
 }
