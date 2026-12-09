@@ -12,11 +12,11 @@ function testRun(cmd: `pnpm run ${"dev" | "preview"}`) {
   const loading = "Loading movies...";
   const titleDefault = "My Vike + Solid App";
   const titleOverriden = "6 Star Wars movies";
-  const titleAsScript = `>document.title = "${titleOverriden}"</script>`;
+  const titleAsScript = `document.title = "${titleOverriden}"`;
   const description = partRegex`<meta ${dataHk} name="description" content="List of 6 Star Wars movies.">`;
   test("HTML (as user)", async () => {
-    const html = await fetchAsUser("/");
-    expectNonceOnEveryScript(html);
+    const { html, nonce } = await fetchAsUser("/");
+    expectNonceOnEveryScript(html, nonce);
     expect(html).toContain(content);
     expect(html).toContain(loading);
     expect(html).toContain(titleAsScript);
@@ -25,8 +25,8 @@ function testRun(cmd: `pnpm run ${"dev" | "preview"}`) {
     expect(html).not.toMatch(description);
   });
   test("HTML (as bot)", async () => {
-    const html = await fetchAsBot("/");
-    expectNonceOnEveryScript(html);
+    const { html, nonce } = await fetchAsBot("/");
+    expectNonceOnEveryScript(html, nonce);
     expect(html).toContain(content);
     expect(html).not.toContain(loading);
     expect(html).not.toContain(titleAsScript);
@@ -44,8 +44,7 @@ function testRun(cmd: `pnpm run ${"dev" | "preview"}`) {
   });
 }
 
-function expectNonceOnEveryScript(html: string) {
-  const nonce = /nonce="([^"]+)"/.exec(html)?.[1];
+function expectNonceOnEveryScript(html: string, nonce: string | undefined) {
   expect(nonce).toBeTruthy();
   for (const script of html.match(/<script[^>]*>/g)!) expect(script).toContain(`nonce="${nonce}"`);
 }
@@ -76,5 +75,6 @@ async function fetchAsUser(pathname: string) {
 async function fetchHtml(pathname: string, userAgent: string) {
   const response = await fetch(getServerUrl() + pathname, { headers: { ["User-Agent"]: userAgent } });
   const html = await response.text();
-  return html;
+  const nonce = /'nonce-([^']+)'/.exec(response.headers.get("content-security-policy") ?? "")?.[1];
+  return { html, nonce };
 }
