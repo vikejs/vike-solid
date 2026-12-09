@@ -1,3 +1,17 @@
+## [0.8.10](https://github.com/vikejs/vike-solid/compare/vike-solid@0.8.9...vike-solid@0.8.10) (2026-12-09)
+
+
+### Bug Fixes
+
+* render `<meta charset>` before the assets Vike injects ([#264](https://github.com/vikejs/vike-solid/issues/264)) ([5f872ef](https://github.com/vikejs/vike-solid/commit/5f872ef5f67c9f7850af91aa63d71e9e40316469))
+
+
+### BREAKING CHANGES
+
+* Update Vike to `0.5.0` or above.
+
+
+
 ## [0.8.9](https://github.com/vikejs/vike-solid/compare/vike-solid@0.8.8...vike-solid@0.8.9) (2026-12-03)
 
 

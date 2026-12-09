@@ -1,6 +1,6 @@
 {
   "name": "vike-solid",
-  "version": "0.8.9",
+  "version": "0.8.10",
   "repository": "https://github.com/vikejs/vike-solid",
   "type": "module",
   "scripts": {
