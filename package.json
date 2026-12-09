@@ -25,6 +25,11 @@
     "========= Only allow pnpm; forbid yarn & npm": "",
     "preinstall": "npx only-allow pnpm"
   },
+  "pnpm": {
+    "overrides": {
+      "vike": "0.4.271-commit-c29a7cc"
+    }
+  },
   "devDependencies": {
     "@biomejs/biome": "^2.5.2",
     "@brillout/release-me": "^0.5.12",

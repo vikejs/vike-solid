@@ -40,11 +40,13 @@ const onRenderHtml: OnRenderHtmlAsync = async (
     <html${dangerouslySkipEscape(htmlAttributesString)}>
       <head>
         <meta charset="UTF-8" />
+        __VIKE_ASSETS_BEGIN__
         ${headHtml}
         ${dangerouslySkipEscape(generateHydrationScript())}
       </head>
       <body${dangerouslySkipEscape(bodyAttributesString)}>
         <div${dangerouslySkipEscape(rootAttributesString)}>${pageHtml}</div>
+        __VIKE_ASSETS_END__
       </body>
     </html>`;
 };
