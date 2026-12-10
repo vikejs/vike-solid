@@ -1,0 +1,21 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": "vike dev",
+    "build": "vike build",
+    "preview": "vike build && vike preview",
+    "test:types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@solidjs/web": "^2.0.5",
+    "solid-js": "^2.0.5",
+    "vike": "^0.5.1",
+    "vike-solid": "workspace:*"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "^3.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.1.3"
+  },
+  "type": "module"
+}

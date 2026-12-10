@@ -1,4 +1,4 @@
-import vpvs from "./vite-plugin-vike-solid.js";
+import solid from "@solidjs/vite-plugin";
 import type { UserConfig } from "vite";
 
 const root = process.cwd();
@@ -7,7 +7,7 @@ const root = process.cwd();
 type UserConfigInterop = Record<string, unknown>;
 const config: UserConfigInterop = {
   root,
-  plugins: [vpvs()],
+  plugins: [solid({ ssr: true })],
   server: {
     port: process.env.PORT ? parseInt(process.env.PORT) : undefined,
   },

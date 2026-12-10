@@ -21,7 +21,8 @@
     "@solidjs/vite-plugin": "^3.0.1",
     "@solidjs/web": "^2.0.5",
     "solid-js": "^2.0.5",
-    "vike": ">=0.5.1"
+    "vike": ">=0.5.1",
+    "vite": ">=8.0.0"
   },
   "devDependencies": {
     "@babel/core": "^8.0.1",
@@ -45,7 +46,6 @@
   },
   "exports": {
     "./config": "./dist/+config.js",
-    "./vite": "./dist/vite-plugin-vike-solid.js",
     "./usePageContext": "./dist/hooks/usePageContext.js",
     "./useHydrated": "./dist/hooks/useHydrated.js",
     "./useData": "./dist/hooks/useData.js",
@@ -76,9 +76,6 @@
     "*": {
       "config": [
         "dist/+config.d.ts"
-      ],
-      "vite": [
-        "dist/vite-plugin-vike-solid.d.ts"
       ],
       "client": [
         "client.d.ts"

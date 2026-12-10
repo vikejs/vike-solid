@@ -35,6 +35,7 @@ const onRenderClient: OnRenderClientAsync = async (
     const container = document.getElementById("root")!;
     if (container.innerHTML !== "" && pageContext.isHydration) {
       // Hydration
+      checkHydrationKeys(container);
       dispose = hydrate(() => getPageElement(pageContextStore)!, container);
     } else {
       // First rendering
@@ -52,6 +53,15 @@ const onRenderClient: OnRenderClientAsync = async (
   // - Testing tools: https://github.com/vikejs/vike-react/issues/95
   await callCumulativeHooks(pageContext.config.onAfterRenderClient, pageContext);
 };
+
+// Without `ssr: true`, Solid's plugin compiles code that can't hydrate, and production builds don't say so
+function checkHydrationKeys(container: HTMLElement) {
+  if (container.querySelector(":not(script, template)") && !container.querySelector("[_hk]")) {
+    console.error(
+      "[vike-solid] The server-rendered HTML has no hydration keys: set `ssr: true` on Solid's Vite plugin, i.e. `solid({ ssr: true })` in your Vite config.",
+    );
+  }
+}
 
 function updatePageContext(pageContext: PageContextClient) {
   // A copy: diffing Vike's object itself would read its deprecated getters, which log warnings

@@ -14,9 +14,10 @@ const clientOnlyModule = "vike-solid/ClientOnly";
 function pluginClientOnly(): Plugin {
   return {
     name: "vike-solid:pluginClientOnly",
-    // Before Solid's plugin, which is also "pre": this matches JSX, as the compiled output isn't a public contract
     enforce: "pre",
     transform: {
+      // Before Solid's compiler, whatever the plugin order: this matches JSX, as compiled output isn't a public contract
+      order: "pre",
       filter: {
         id: { include: /\.[mc]?[jt]sx(\?.*)?$/, exclude: /\/node_modules\// },
         code: { include: clientOnlyModule },

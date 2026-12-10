@@ -1,5 +1,6 @@
 import type { Config } from "vike/types";
 import { ssrEffect } from "./integration/ssrEffect.js";
+import { pluginClientOnly } from "./vite/pluginClientOnly.js";
 
 export default {
   name: "vike-solid",
@@ -17,6 +18,13 @@ export default {
   hydrationCanBeAborted: true,
 
   passToClient: ["_configFromHook"],
+
+  vite: {
+    optimizeDeps: {
+      include: ["solid-js", "@solidjs/web", "vike-solid/__internal/integration/onRenderClient"],
+    },
+    plugins: [pluginClientOnly()],
+  },
 
   // https://vike.dev/meta
   meta: {
