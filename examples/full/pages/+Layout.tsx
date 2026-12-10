@@ -1,7 +1,7 @@
 import "../layouts/style.css";
 import logoUrl from "../assets/logo.svg";
 import { Link } from "../components/Link";
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 export function Layout(props: { children?: JSX.Element }) {
   return (

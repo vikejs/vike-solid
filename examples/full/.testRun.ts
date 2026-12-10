@@ -2,7 +2,8 @@ export { testRun };
 
 import { readdirSync, readFileSync } from "node:fs";
 import { autoRetry, expect, fetchHtml, getServerUrl, page, partRegex, run, test } from "@brillout/test-e2e";
-const dataHk = partRegex`data-hk="${/[0-9-]+/}"`;
+// Solid 2 writes hydration keys unquoted, as base-36 IDs
+const hydrationKey = partRegex`_hk=${/[0-9A-Za-z]+/}`;
 
 let isProd: boolean;
 
@@ -227,7 +228,7 @@ function testUrl({
     }
 
     expect(getTitle(html)).toBe(title);
-    expect(html).toMatch(partRegex`<link ${dataHk} rel="icon" href="${getAssetUrl("logo.svg")}">`);
+    expect(html).toMatch(partRegex`<link ${hydrationKey} rel="icon" href="${getAssetUrl("logo.svg")}">`);
 
     if (!description) description = "Demo showcasing Vike + Solid";
     expect(html).toMatch(partRegex`<meta name="description" content="${description}">`);
@@ -255,12 +256,12 @@ function testUseConfig() {
     expect(html).toContain('<meta name="description" content="Logo created by Romuald Brillout">');
     expect(html).toContain('<meta property="og:description" content="Logo created by Romuald Brillout">');
     expect(html).toMatch(
-      partRegex`<script ${dataHk} type="application/ld+json">{"@context":"https://schema.org/","contentUrl":{"src":"${getAssetUrl(
+      partRegex`<script ${hydrationKey} type="application/ld+json">{"@context":"https://schema.org/","contentUrl":{"src":"${getAssetUrl(
         "logo-new.svg",
       )}"},"creator":{"@type":"Person","name":"brillout"}}</script>`,
     );
     expect(html).toMatch(
-      partRegex`<script ${dataHk} type="application/ld+json">{"@context":"https://schema.org/","contentUrl":{"src":"${getAssetUrl(
+      partRegex`<script ${hydrationKey} type="application/ld+json">{"@context":"https://schema.org/","contentUrl":{"src":"${getAssetUrl(
         "logo.svg",
       )}"},"creator":{"@type":"Person","name":"Romuald Brillout"}}</script>`,
     );

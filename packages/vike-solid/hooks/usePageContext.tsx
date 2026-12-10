@@ -1,8 +1,8 @@
 export { usePageContext };
 export { PageContextProvider };
 
-import { type JSX, createContext, useContext } from "solid-js";
-import { type Store } from "solid-js/store";
+import { createContext, useContext, type Store } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import type { PageContext } from "vike/types";
 import { getGlobalObject } from "../utils/getGlobalObject.js";
 

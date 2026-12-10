@@ -1,4 +1,4 @@
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { children as resolveChildren, Show } from "solid-js";
 import { assert } from "../utils/assert.js";
 import { useHydrated } from "../hooks/useHydrated.js";

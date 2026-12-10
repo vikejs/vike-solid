@@ -1,7 +1,7 @@
 export { testRun };
 
 import { autoRetry, expect, getServerUrl, page, partRegex, run, test } from "@brillout/test-e2e";
-const dataHk = partRegex`data-hk="${/[0-9-]+/}"`;
+const hydrationKey = partRegex`data-hk="${/[0-9-]+/}"`;
 
 function testRun(cmd: `pnpm run ${"dev" | "preview"}`) {
   run(cmd, {
@@ -12,8 +12,8 @@ function testRun(cmd: `pnpm run ${"dev" | "preview"}`) {
   const loading = "Loading movies...";
   const titleDefault = "My Vike + Solid App";
   const titleOverriden = "6 Star Wars movies";
-  const titleAsScript = `document.title = "${titleOverriden}"`;
-  const description = partRegex`<meta ${dataHk} name="description" content="List of 6 Star Wars movies.">`;
+  const titleAsScript = `>document.title = "${titleOverriden}"</script>`;
+  const description = partRegex`<meta ${hydrationKey} name="description" content="List of 6 Star Wars movies.">`;
   test("HTML (as user)", async () => {
     const { html, nonce } = await fetchAsUser("/");
     expectNonceOnEveryScript(html, nonce);

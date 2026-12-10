@@ -1,8 +1,13 @@
 // https://vike.dev/onRenderHtml
 
 import isBot from "isbot-fast";
-import type { JSX } from "solid-js/jsx-runtime";
-import { generateHydrationScript, renderToStream, renderToString, renderToStringAsync } from "solid-js/web";
+import {
+  generateHydrationScript,
+  renderToStream,
+  renderToString,
+  renderToStringAsync,
+  type JSX,
+} from "@solidjs/web";
 import { dangerouslySkipEscape, escapeInject, stampPipe } from "vike/server";
 import type { OnRenderHtmlAsync, PageContextServer } from "vike/types";
 import { PageContextProvider } from "../hooks/usePageContext.js";

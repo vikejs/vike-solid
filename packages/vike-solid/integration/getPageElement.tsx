@@ -1,9 +1,7 @@
 import type { PageContext } from "vike/types";
 import { usePageContext, PageContextProvider } from "../hooks/usePageContext.js";
-import type { FlowComponent, JSX } from "solid-js";
-import { createComponent, createComputed } from "solid-js";
-import { Dynamic } from "solid-js/web";
-import { createStore, reconcile, type Store } from "solid-js/store";
+import { createComponent, createComputed, createStore, reconcile, type FlowComponent, type Store } from "solid-js";
+import { Dynamic, type JSX } from "@solidjs/web";
 
 export function getPageElement(pageContext: Store<PageContext>): JSX.Element {
   const page = (

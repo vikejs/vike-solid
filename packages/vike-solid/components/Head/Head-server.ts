@@ -1,7 +1,7 @@
 export { Head };
 
 import { useConfig } from "../../hooks/useConfig/useConfig-server.js";
-import type { JSX } from "solid-js/jsx-runtime";
+import type { JSX } from "@solidjs/web";
 
 /**
  * Add arbitrary `<head>` tags.

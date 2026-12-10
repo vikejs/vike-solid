@@ -10,7 +10,7 @@ export default {
   vite: {
     ssr: {
       optimizeDeps: {
-        include: ["solid-js/web"],
+        include: ["@solidjs/web"],
       },
     },
   },
@@ -32,7 +32,7 @@ export default {
       filter: "vike-solid/ClientOnly",
       type: "call",
       match: {
-        function: "import:solid-js/web:createComponent",
+        function: "import:@solidjs/web:createComponent",
         args: { 0: "import:vike-solid/ClientOnly:ClientOnly" },
       },
       remove: { arg: 1, prop: "children" },

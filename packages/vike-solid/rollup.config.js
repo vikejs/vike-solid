@@ -56,7 +56,7 @@ export default [
       "./vite-plugin-vike-solid.ts",
     ],
     output: [{ dir: "dist", format: "es", sanitizeFileName: false }],
-    external: ["vite-plugin-solid", "vite"],
+    external: ["@solidjs/vite-plugin", "vite"],
     plugins: [dts()],
   },
   {
@@ -75,6 +75,6 @@ export default [
         sanitizeFileName: false,
       },
     ],
-    external: ["vite-plugin-solid", "vite"],
+    external: ["@solidjs/vite-plugin", "vite"],
   },
 ];

@@ -1,11 +1,11 @@
 // https://vike.dev/onRenderClient
 export { onRenderClient };
 
-import { hydrate, render } from "solid-js/web";
+import { hydrate, render } from "@solidjs/web";
 import { getHeadSetting } from "./getHeadSetting.js";
 import type { OnRenderClientAsync, PageContextClient } from "vike/types";
 import { getPageElement } from "./getPageElement.js";
-import { createStore } from "solid-js/store";
+import { createStore } from "solid-js";
 import { callCumulativeHooks } from "../utils/callCumulativeHooks.js";
 import type { PageContextInternal } from "../types/PageContext.js";
 import { applyHeadSettings } from "./applyHeadSettings.jsx";

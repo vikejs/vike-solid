@@ -3,7 +3,6 @@
 import {
   type Component,
   type ComponentProps,
-  type JSX,
   type Setter,
   createMemo,
   createSignal,
@@ -12,7 +11,7 @@ import {
   splitProps,
   untrack,
 } from "solid-js";
-import { isServer } from "solid-js/web";
+import { isServer, type JSX } from "@solidjs/web";
 import { assertWarning } from "../utils/assert";
 
 // Copied from https://github.com/solidjs/solid-start/blob/2d75d5fedfd11f739b03ca34decf23865868ac09/packages/start/src/shared/clientOnly.tsx#L7
