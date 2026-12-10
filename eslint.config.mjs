@@ -1,4 +1,4 @@
-import pluginSolid from "eslint-plugin-solid/configs/typescript";
+import pluginSolid from "eslint-plugin-solid/configs/v2";
 import pluginTypescript from "typescript-eslint";
 
 export default pluginTypescript.config(

@@ -12,7 +12,6 @@ const globalContext = getGlobalObject("PageContextProvider.ts", {
 
 function PageContextProvider(props: { pageContext: Store<PageContext>; children: JSX.Element }) {
   const { solidContext: SolidContext } = globalContext;
-  // eslint-disable-next-line solid/reactivity
   return <SolidContext value={props.pageContext}>{props.children}</SolidContext>;
 }
 
