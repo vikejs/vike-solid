@@ -1,7 +1,7 @@
 export { testRun };
 
 import { autoRetry, expect, getServerUrl, page, partRegex, run, test } from "@brillout/test-e2e";
-const hydrationKey = partRegex`data-hk="${/[0-9-]+/}"`;
+const hydrationKey = partRegex`_hk=${/[0-9A-Za-z]+/}`;
 
 function testRun(cmd: `pnpm run ${"dev" | "preview"}`) {
   run(cmd, {
@@ -41,6 +41,14 @@ function testRun(cmd: `pnpm run ${"dev" | "preview"}`) {
     expect(body).not.toContain(loading);
     expect(body).toContain(content);
     await testCounter();
+    // The first matching button is the server's: a list rendered again on the client would leave it dead
+    await autoRetry(
+      async () => {
+        await page.click(`button:has-text("${content}")`, { timeout: 1000 });
+        await page.waitForURL("**/3", { timeout: 1000 });
+      },
+      { timeout: 5 * 1000 },
+    );
   });
 }
 

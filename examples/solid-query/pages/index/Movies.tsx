@@ -1,4 +1,4 @@
-import { createQuery } from "@tanstack/solid-query";
+import { useQuery } from "@tanstack/solid-query";
 import type { MovieDetails } from "./types";
 import { QueryBoundary } from "vike-solid-query";
 import { For } from "solid-js";
@@ -7,7 +7,7 @@ import { Config } from "vike-solid/Config";
 import { Head } from "vike-solid/Head";
 
 export function Movies() {
-  const query = createQuery(() => ({
+  const query = useQuery(() => ({
     queryKey: ["movies"],
     queryFn: getStarWarsMovies,
   }));

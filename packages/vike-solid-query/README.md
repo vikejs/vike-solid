@@ -8,7 +8,7 @@
 Enables your Solid components to fetch data using [TanStack Query](https://tanstack.com/query/latest).
 
 > [!NOTE]
-> You'll also get [progressive rendering](https://vike.dev/streaming#progressive-rendering) and [supports](https://tanstack.com/query/latest/docs/framework/solid/reference/useQuery#usage-with-suspense) for triggering SolidJS Suspense and ErrorBoundary components when the query is in a pending or error state.
+> You'll also get [progressive rendering](https://vike.dev/streaming#progressive-rendering) and [supports](https://tanstack.com/query/latest/docs/framework/solid/reference/useQuery#usage-with-suspense) for triggering SolidJS Loading and Errored components when the query is in a pending or error state.
 
 [Installation](#installation)  
 [Basic usage](#basic-usage)  
@@ -18,7 +18,7 @@ Enables your Solid components to fetch data using [TanStack Query](https://tanst
 
 ## Installation
 
-1. `npm install @tanstack/solid-query vike-solid-query`
+1. `npm install @tanstack/solid-query@rc vike-solid-query`
 2. Extend `+config.js`:
 
    ```js
@@ -39,7 +39,7 @@ Enables your Solid components to fetch data using [TanStack Query](https://tanst
 
 ```tsx
 import { useQuery } from "@tanstack/solid-query";
-import { Suspense } from "solid-js";
+import { Loading } from "solid-js";
 
 const Movie = (props: { id }) => {
     const query = useQuery(() => ({
@@ -50,9 +50,9 @@ const Movie = (props: { id }) => {
     }));
 
   return (
-    <Suspense fallback={"Loading ..."}>
+    <Loading fallback={"Loading ..."}>
       Title: <b>{query.data?.title}</b>
-    </Suspense>
+    </Loading>
   )
 }
 ```

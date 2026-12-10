@@ -1,10 +1,10 @@
-import { createQuery } from "@tanstack/solid-query";
+import { useQuery } from "@tanstack/solid-query";
 import { QueryBoundary } from "vike-solid-query";
 import { Config } from "vike-solid/Config";
 import type { MovieDetails } from "../types";
 
 export function Movie(props: { id: string }) {
-  const query = createQuery(() => ({
+  const query = useQuery(() => ({
     queryKey: ["movies", props.id],
     queryFn: () => getStarWarsMovie(props.id),
     // Disabled to showcase error fallback

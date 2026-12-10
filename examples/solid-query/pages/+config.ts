@@ -10,12 +10,5 @@ export default {
   stream: true,
   injectScriptsAt: "HTML_STREAM",
   csp: { nonce: true },
-  queryClientConfig: {
-    defaultOptions: {
-      queries: {
-        experimental_prefetchInRender: true,
-      },
-    },
-  },
   extends: [vikeSolid, vikeSolidQuery],
 } satisfies Config;

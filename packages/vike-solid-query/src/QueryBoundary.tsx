@@ -1,7 +1,7 @@
 // From https://github.com/TanStack/query/blob/main/examples/solid/solid-start-streaming/src/components/query-boundary.tsx
 import type { UseQueryResult } from "@tanstack/solid-query";
-import type { JSX } from "solid-js";
-import { ErrorBoundary, Match, Suspense, Switch } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { Errored, Loading, Match, Switch } from "solid-js";
 
 export interface QueryBoundaryProps<T = unknown> {
   query: UseQueryResult<T, Error>;
@@ -33,7 +33,7 @@ export interface QueryBoundaryProps<T = unknown> {
  */
 export function QueryBoundary<T>(props: QueryBoundaryProps<T>) {
   return (
-    <ErrorBoundary
+    <Errored
       fallback={
         props.errorFallback
           ? props.errorFallback
@@ -52,7 +52,7 @@ export function QueryBoundary<T>(props: QueryBoundaryProps<T>) {
             )
       }
     >
-      <Suspense fallback={props.loadingFallback}>
+      <Loading fallback={props.loadingFallback}>
         <Switch>
           <Match when={!props.query.isFetching && !props.query.data}>
             {props.notFoundFallback ? (
@@ -75,7 +75,7 @@ export function QueryBoundary<T>(props: QueryBoundaryProps<T>) {
             {props.children(props.query.data as Exclude<T, null | false | undefined>)}
           </Match>
         </Switch>
-      </Suspense>
-    </ErrorBoundary>
+      </Loading>
+    </Errored>
   );
 }
