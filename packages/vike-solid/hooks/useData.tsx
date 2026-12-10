@@ -1,7 +1,6 @@
-
 export { useData };
 
-import { createEffect, createStore } from "solid-js";
+import { createStore, untrack } from "solid-js";
 import { usePageContext } from "./usePageContext.js";
 
 /** Access `pageContext.data` from any SolidJS component
@@ -13,12 +12,12 @@ import { usePageContext } from "./usePageContext.js";
 function useData<Data>(): Data {
   const pageContext = usePageContext() as any;
 
-  // sub store to keep reactivity https://github.com/vikejs/vike-solid/issues/114
-  const [data, setData] = createStore(pageContext?.data);
-
-  createEffect(() => {
-    setData(pageContext?.data);
-  });
+  // Sub store to keep reactivity https://github.com/vikejs/vike-solid/issues/114
+  const [data] = createStore<any>(
+    () => pageContext?.data,
+    untrack(() => (Array.isArray(pageContext?.data) ? [] : {})),
+    { shallow: true },
+  );
 
   return data;
 }

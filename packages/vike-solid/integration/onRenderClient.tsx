@@ -5,12 +5,13 @@ import { hydrate, render } from "@solidjs/web";
 import { getHeadSetting } from "./getHeadSetting.js";
 import type { OnRenderClientAsync, PageContextClient } from "vike/types";
 import { getPageElement } from "./getPageElement.js";
-import { createStore } from "solid-js";
+import { createStore, flush } from "solid-js";
 import { callCumulativeHooks } from "../utils/callCumulativeHooks.js";
 import type { PageContextInternal } from "../types/PageContext.js";
 import { applyHeadSettings } from "./applyHeadSettings.jsx";
 
-const [pageContextStore, setPageContext] = createStore<PageContextClient>({} as PageContextClient);
+// Shallow: a deep store would walk Vike's pageContext objects and warn about each one replaced upon navigation
+const [pageContextStore, setPageContext] = createStore<PageContextClient>({} as PageContextClient, { shallow: true });
 
 let dispose: () => void;
 let rendered = false;
@@ -29,7 +30,7 @@ const onRenderClient: OnRenderClientAsync = async (
     // Dispose to prevent duplicate pages when navigating.
     if (dispose) dispose();
 
-    setPageContext(pageContext);
+    updatePageContext(pageContext);
 
     const container = document.getElementById("root")!;
     if (container.innerHTML !== "" && pageContext.isHydration) {
@@ -43,7 +44,7 @@ const onRenderClient: OnRenderClientAsync = async (
   } else {
     // Client-side navigation
 
-    setPageContext(pageContext);
+    updatePageContext(pageContext);
   }
 
   // Use cases:
@@ -51,6 +52,13 @@ const onRenderClient: OnRenderClientAsync = async (
   // - Testing tools: https://github.com/vikejs/vike-react/issues/95
   await callCumulativeHooks(pageContext.config.onAfterRenderClient, pageContext);
 };
+
+function updatePageContext(pageContext: PageContextClient) {
+  // A copy: diffing Vike's object itself would read its deprecated getters, which log warnings
+  setPageContext(() => ({ ...pageContext }));
+  // Store writes are batched: apply them before hydrate() and onAfterRenderClient() read the store
+  flush();
+}
 
 function applyHead(pageContext: PageContextClient) {
   const title = getHeadSetting<string | null>("title", pageContext);

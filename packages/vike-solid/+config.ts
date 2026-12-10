@@ -7,14 +7,6 @@ export default {
     vike: ">=0.5.0",
   },
 
-  vite: {
-    ssr: {
-      optimizeDeps: {
-        include: ["@solidjs/web"],
-      },
-    },
-  },
-
   // https://vike.dev/onRenderHtml
   onRenderHtml: "import:vike-solid/__internal/integration/onRenderHtml:onRenderHtml",
   // https://vike.dev/onRenderClient

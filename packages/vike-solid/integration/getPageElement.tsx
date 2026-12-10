@@ -1,7 +1,7 @@
 import type { PageContext } from "vike/types";
 import { usePageContext, PageContextProvider } from "../hooks/usePageContext.js";
-import { createComponent, createComputed, createStore, reconcile, type FlowComponent, type Store } from "solid-js";
-import { Dynamic, type JSX } from "@solidjs/web";
+import { createComponent, createStore, type FlowComponent, type Store } from "solid-js";
+import { dynamic, type JSX } from "@solidjs/web";
 
 export function getPageElement(pageContext: Store<PageContext>): JSX.Element {
   const page = (
@@ -17,20 +17,16 @@ export function getPageElement(pageContext: Store<PageContext>): JSX.Element {
 function Wrapper(props: { children: JSX.Element }) {
   const pageContext = usePageContext();
 
-  const [wrappers, setWrappers] = createStore<FlowComponent[]>([]);
-
-  createComputed(() => {
-    setWrappers(
-      reconcile(
-        [
-          // Inner wrapping
-          ...(pageContext.config.Layout || []),
-          // Outer wrapping
-          ...(pageContext.config.Wrapper || []),
-        ].reverse(),
-      ),
-    );
-  });
+  const [wrappers] = createStore<FlowComponent[]>(
+    () =>
+      [
+        // Inner wrapping
+        ...(pageContext.config.Layout || []),
+        // Outer wrapping
+        ...(pageContext.config.Wrapper || []),
+      ].reverse(),
+    [],
+  );
 
   const renderWrappers = (i: number) => {
     let item = wrappers[i]; // Assumes reversed, and must access with `[i]` instead of `.at(i)` otherwise, wrapper's states are not persisted.
@@ -51,11 +47,8 @@ function Wrapper(props: { children: JSX.Element }) {
 
 function Page() {
   const pageContext = usePageContext();
-  return (
-    <>
-      <Dynamic component={pageContext.Page} />
-    </>
-  );
+  const CurrentPage = dynamic(() => pageContext.Page);
+  return <CurrentPage />;
 }
 
 function Passthrough(props: { children: JSX.Element }) {

@@ -12,6 +12,8 @@ function testRun(cmd: `pnpm run ${"dev" | "preview"}`) {
   testRenderCases();
 
   testOnAfterRenderClient();
+
+  testNoStaleKeys();
 }
 
 // Server rendering errors and pending async data, see /components/RenderCases.tsx
@@ -82,4 +84,28 @@ async function getOnAfterRenderClientResult(key: "urlPathname" | "title") {
       (window as unknown as { onAfterRenderClientResult?: Record<string, string> }).onAfterRenderClientResult?.[key],
     key,
   );
+}
+
+// Like vike-react and vike-vue: the next page's pageContext and data replace the previous ones instead of being merged
+function testNoStaleKeys() {
+  test("Client-side navigation doesn't keep keys of the previous pageContext and data", async () => {
+    await page.goto(getServerUrl() + "/navigation/1");
+    await autoRetry(async () => {
+      expect(await getOnAfterRenderClientResult("urlPathname")).toBe("/navigation/1");
+    });
+    expect(await page.textContent("p")).toBe("Only on item 1");
+    // Lost upon a full page reload
+    await page.evaluate(() => ((window as unknown as { isSameDocument: boolean }).isSameDocument = true));
+    await page.click('a:has-text("Item 2")');
+    await autoRetry(async () => {
+      expect(await page.textContent("h1")).toBe("Item 2");
+    });
+    expect(await page.textContent("p")).toBe("");
+    await page.click('a:has-text("No data")');
+    await autoRetry(async () => {
+      expect(await page.textContent("h1")).toContain("Data:");
+    });
+    expect(await page.textContent("h1")).toBe("Data: none");
+    expect(await page.evaluate(() => (window as unknown as { isSameDocument?: boolean }).isSameDocument)).toBe(true);
+  });
 }

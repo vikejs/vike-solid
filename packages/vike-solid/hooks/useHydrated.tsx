@@ -1,7 +1,7 @@
 export { useHydrated };
 
-import { type Accessor, createSignal, onMount } from "solid-js";
-import { usePageContext } from "./usePageContext.js";
+import { type Accessor, createSignal, isHydrating, onSettled } from "solid-js";
+import { isServer } from "@solidjs/web";
 
 /**
  * Whether the page has already been hydrated.
@@ -21,15 +21,12 @@ import { usePageContext } from "./usePageContext.js";
  * ```
  */
 function useHydrated(): Accessor<boolean> {
-  const pageContext = usePageContext();
+  const [hydrated, setHydrated] = createSignal(!isServer && !isHydrating());
 
-  const [hydrated, setHydrated] = createSignal(pageContext.isClientSide && !pageContext.isHydration);
-
-  if (pageContext.isClientSide && pageContext.isHydration) {
-    onMount(() => {
-      setHydrated(true);
-    });
-  }
+  // Also on the server: it never runs the callback there, but it takes a hydration key, as on the client
+  onSettled(() => {
+    setHydrated(true);
+  });
 
   return hydrated;
 }

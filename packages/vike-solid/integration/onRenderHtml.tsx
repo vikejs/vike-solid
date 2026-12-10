@@ -1,13 +1,7 @@
 // https://vike.dev/onRenderHtml
 
 import isBot from "isbot-fast";
-import {
-  generateHydrationScript,
-  renderToStream,
-  renderToString,
-  renderToStringAsync,
-  type JSX,
-} from "@solidjs/web";
+import { generateHydrationScript, renderToStream, renderToString, type JSX } from "@solidjs/web";
 import { dangerouslySkipEscape, escapeInject, stampPipe } from "vike/server";
 import type { OnRenderHtmlAsync, PageContextServer } from "vike/types";
 import { PageContextProvider } from "../hooks/usePageContext.js";
@@ -82,7 +76,7 @@ async function getPageHtml(pageContext: PageContextServer & PageContextInternal)
     const nonce = pageContext.cspNonce ?? undefined;
     const streamSetting = resolveStreamSetting(pageContext);
     if (userAgent && isBot(userAgent)) {
-      pageHtml = dangerouslySkipEscape(await renderToStringAsync(() => getPageElement(pageContext), { nonce }));
+      pageHtml = dangerouslySkipEscape(await renderToStream(() => getPageElement(pageContext), { nonce }));
     } else if (!streamSetting.enable) {
       pageHtml = dangerouslySkipEscape(renderToString(() => getPageElement(pageContext), { nonce }));
     } else if (streamSetting.type === "web") {

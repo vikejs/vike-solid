@@ -6,7 +6,8 @@ export default function Page() {
   return (
     <>
       <h1>Item {data.id}</h1>
-      <a href="/navigation/1">Item 1</a> <a href="/navigation/2">Item 2</a>
+      <p>{data.note}</p>
+      <a href="/navigation/1">Item 1</a> <a href="/navigation/2">Item 2</a> <a href="/no-data">No data</a>
     </>
   );
 }
