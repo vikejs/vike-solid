@@ -13,7 +13,9 @@
     "test:types": "tsc --noEmit"
   },
   "dependencies": {
-    "isbot-fast": "^1.2.0"
+    "isbot-fast": "^1.2.0",
+    "magic-string": "^0.30.21",
+    "oxc-walker": "^1.1.1"
   },
   "peerDependencies": {
     "@solidjs/vite-plugin": "^3.0.1",

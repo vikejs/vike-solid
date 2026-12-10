@@ -1,6 +1,8 @@
 {
   "compilerOptions": {
     "strict": true,
+    // As in create-vite's templates. Without it, stripping types also drops unused imports, which would hide whether vike-solid removes those of <ClientOnly> children
+    "verbatimModuleSyntax": true,
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "target": "ES2021",

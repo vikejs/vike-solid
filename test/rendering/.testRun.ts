@@ -1,6 +1,7 @@
 export { testRun };
 
-import { autoRetry, expect, getServerUrl, page, run, test } from "@brillout/test-e2e";
+import { readdirSync, readFileSync } from "node:fs";
+import { autoRetry, expect, fetchHtml, getServerUrl, page, run, test } from "@brillout/test-e2e";
 
 function testRun(cmd: `pnpm run ${"dev" | "preview"}`) {
   run(cmd, {
@@ -14,6 +15,8 @@ function testRun(cmd: `pnpm run ${"dev" | "preview"}`) {
   testOnAfterRenderClient();
 
   testNoStaleKeys();
+
+  testClientOnly(cmd === "pnpm run preview");
 }
 
 // Server rendering errors and pending async data, see /components/RenderCases.tsx
@@ -107,5 +110,51 @@ function testNoStaleKeys() {
     });
     expect(await page.textContent("h1")).toBe("Data: none");
     expect(await page.evaluate(() => (window as unknown as { isSameDocument?: boolean }).isSameDocument)).toBe(true);
+  });
+}
+
+// See /pages/client-only/+Page.tsx
+function testClientOnly(isProd: boolean) {
+  const fallback = "Waiting for the browser";
+  const rendered = "Rendered in the browser";
+
+  test("<ClientOnly>: fallback in the HTML, for every way of passing children", async () => {
+    const html = await fetchHtml("/client-only");
+    expect(html).toContain(fallback);
+    expect(html).not.toContain(rendered);
+  });
+
+  if (isProd) {
+    test("<ClientOnly>: children aren't in the server build", async () => {
+      const dir = new URL("./dist/server/", import.meta.url);
+      const serverBuild = readdirSync(dir, { recursive: true, encoding: "utf8" })
+        .filter((file) => /\.m?js$/.test(file))
+        .map((file) => readFileSync(new URL(file, dir), "utf8"))
+        .join("\n");
+      expect(serverBuild).not.toContain(rendered);
+    });
+  }
+
+  test("<ClientOnly>: children after hydration, and at once when created later", async () => {
+    await page.goto(getServerUrl() + "/client-only");
+    await autoRetry(async () => {
+      expect(await page.textContent("#direct")).toBe(`${rendered}: direct`);
+    });
+    expect(await page.textContent("#renamed")).toBe(`${rendered}: ClientOnly`);
+    expect(await page.textContent("#namespace")).toBe(`${rendered}: namespace`);
+    // Records every node inserted, to catch a fallback replaced before the browser even paints it
+    const insertedTexts = await page.evaluate(async () => {
+      const texts: string[] = [];
+      const observer = new MutationObserver((records) => {
+        for (const record of records) for (const node of record.addedNodes) texts.push(node.textContent ?? "");
+      });
+      observer.observe(document.getElementById("later")!, { childList: true, subtree: true });
+      document.querySelector("button")!.click();
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      observer.disconnect();
+      return texts.join("|");
+    });
+    expect(await page.textContent("#later")).toBe(`${rendered}: later`);
+    expect(insertedTexts).not.toContain(fallback);
   });
 }

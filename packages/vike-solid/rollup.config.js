@@ -1,4 +1,5 @@
 import { babel } from "@rollup/plugin-babel";
+import { nodeResolve } from "@rollup/plugin-node-resolve";
 import dts from "rollup-plugin-dts";
 import withSolid from "./with-solid.js";
 
@@ -56,12 +57,13 @@ export default [
       "./vite-plugin-vike-solid.ts",
     ],
     output: [{ dir: "dist", format: "es", sanitizeFileName: false }],
-    external: ["@solidjs/vite-plugin", "vite"],
+    external: ["@solidjs/vite-plugin", "vite", "magic-string", "oxc-walker"],
     plugins: [dts()],
   },
   {
     input: "./vite-plugin-vike-solid.ts",
     plugins: [
+      nodeResolve({ extensions: [".js", ".ts"] }),
       babel({
         extensions: [".js", ".ts", ".jsx", ".tsx"],
         babelHelpers: "bundled",
@@ -75,6 +77,6 @@ export default [
         sanitizeFileName: false,
       },
     ],
-    external: ["@solidjs/vite-plugin", "vite"],
+    external: ["@solidjs/vite-plugin", "vite", "magic-string", "oxc-walker"],
   },
 ];
