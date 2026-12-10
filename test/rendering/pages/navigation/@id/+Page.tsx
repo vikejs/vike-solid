@@ -1,0 +1,12 @@
+import { useData } from "vike-solid/useData";
+import type { Data } from "./+data";
+
+export default function Page() {
+  const data = useData<Data>();
+  return (
+    <>
+      <h1>Item {data.id}</h1>
+      <a href="/navigation/1">Item 1</a> <a href="/navigation/2">Item 2</a>
+    </>
+  );
+}
