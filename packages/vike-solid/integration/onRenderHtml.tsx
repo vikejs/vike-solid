@@ -1,7 +1,8 @@
 // https://vike.dev/onRenderHtml
 
 import isBot from "isbot-fast";
-import { generateHydrationScript, renderToStream, renderToString, type JSX } from "@solidjs/web";
+import { HydrationScript, renderToStream, renderToString, type JSX } from "@solidjs/web";
+import { For, Hydration, NoHydration } from "solid-js";
 import { dangerouslySkipEscape, escapeInject, stampPipe } from "vike/server";
 import type { OnRenderHtmlAsync, PageContextServer } from "vike/types";
 import { PageContextProvider } from "../hooks/usePageContext.js";
@@ -14,6 +15,7 @@ import { isObject } from "../utils/isObject.js";
 import { isType } from "../utils/isType.js";
 import { getHeadSetting } from "./getHeadSetting.js";
 import { getPageElement } from "./getPageElement.js";
+import { HeadSettings } from "./HeadSettings.js";
 import { configsClientSide } from "../hooks/useConfig/configsClientSide.js";
 import { objectKeys } from "../utils/objectKeys.js";
 import { includes } from "../utils/includes.js";
@@ -25,35 +27,146 @@ type TPipe = Parameters<typeof stampPipe>[0];
 const onRenderHtml: OnRenderHtmlAsync = async (
   pageContext: PageContextServer & PageContextInternal,
 ): ReturnType<OnRenderHtmlAsync> => {
-  const pageHtml = await getPageHtml(pageContext);
+  const document = () => getDocument(pageContext);
+  const nonce = pageContext.cspNonce ?? undefined;
+  const streamSetting = resolveStreamSetting(pageContext);
+  const userAgent: string | undefined =
+    pageContext.headers?.["user-agent"] ||
+    // TODO/eventually: remove old way of acccessing the User Agent header.
+    // @ts-expect-error Property 'userAgent' does not exist on type
+    pageContext.userAgent;
 
-  const headHtml = getHeadHtml(pageContext);
+  const isBotRequest = !!userAgent && isBot(userAgent);
+  if (pageContext.Page && streamSetting.enable && !isBotRequest) {
+    const { headHtml, pipe } = await renderToHeadAndBodyStream(
+      document,
+      nonce,
+      streamSetting.type ?? "node",
+      (shell) => setDocumentAttributes(shell, pageContext),
+    );
+    const head = insertHeadElements(headHtml, pageContext);
+    removeServerOnlyConfigFromHook(pageContext);
+    return escapeInject`<!DOCTYPE html>${dangerouslySkipEscape(head)}${pipe}</body></html>`;
+  }
 
-  const hydrationScript = (generateHydrationScript as (options: { nonce?: string }) => string)({
-    nonce: pageContext.cspNonce ?? undefined,
-  });
-
-  const { htmlAttributesString, bodyAttributesString, rootAttributesString } = getTagAttributes(pageContext);
-
-  // Keep only what the client-side applies upon navigation, and remove the rest (HTML-only and/or
-  // non-serializable values such as <Head> components). https://github.com/vikejs/vike-vue/issues/233
+  const html =
+    pageContext.Page && isBotRequest
+      ? await renderToStream(document, { nonce })
+      : renderToString(document, { nonce });
+  const htmlWithHead = insertHeadElements(setDocumentAttributes(html, pageContext), pageContext);
   removeServerOnlyConfigFromHook(pageContext);
-
-  return escapeInject`<!DOCTYPE html>
-    <html${dangerouslySkipEscape(htmlAttributesString)}>
-      <head>
-        <meta charset="UTF-8" />
-        __VIKE_ASSETS_BEGIN__
-        ${headHtml}
-        ${dangerouslySkipEscape(hydrationScript)}
-      </head>
-      <body${dangerouslySkipEscape(bodyAttributesString)}>
-        <div${dangerouslySkipEscape(rootAttributesString)}>${pageHtml}</div>
-        __VIKE_ASSETS_END__
-      </body>
-    </html>`;
+  return dangerouslySkipEscape(`<!DOCTYPE html>${htmlWithHead}`);
 };
 
+// The document shell isn't hydrated: the client hydrates only the page, inside #root
+function getDocument(pageContext: PageContextServer & PageContextInternal) {
+  return (
+    <NoHydration>
+      <html>
+        <head>
+          <meta charset="UTF-8" />
+          __VIKE_ASSETS_BEGIN__
+          <PageContextProvider pageContext={pageContext}>
+            {/* Otherwise rendered by the page */}
+            {!pageContext.Page && <HeadSettings />}
+            <For each={ensureArray(pageContext.config.Head).filter(isNotNullish)}>
+              {(Head) => (isElement(Head) ? Head : <Head />)}
+            </For>
+          </PageContextProvider>
+          <HydrationScript />
+        </head>
+        <body>
+          <div id="root">{pageContext.Page && <Hydration>{getPageElement(pageContext)}</Hydration>}</div>
+        </body>
+      </html>
+    </NoHydration>
+  );
+}
+
+// Vike injects its tags only into the HTML around the stream. The shell's `</body></html>` is moved there too, because
+// Solid appends what it streams later to the shell.
+function renderToHeadAndBodyStream(
+  document: () => JSX.Element,
+  nonce: string | undefined,
+  type: "node" | "web",
+  completeShell: (shell: string) => string,
+): Promise<{ headHtml: string; pipe: TPipe }> {
+  return new Promise((resolve, reject) => {
+    let html = "";
+    let chunks: string[] = [];
+    let target: { write: (chunk: string) => void; end: () => void } | undefined;
+    let shellSent = false;
+    let ended = false;
+
+    const pipeTo = (writable: NonNullable<typeof target>) => {
+      chunks.forEach((chunk) => writable.write(chunk));
+      chunks = [];
+      if (ended) writable.end();
+      else target = writable;
+    };
+    const pipe: TPipe =
+      type === "web"
+        ? (writable: WritableStream) => {
+            const writer = writable.getWriter();
+            const encoder = new TextEncoder();
+            // Rejected when the browser disconnects
+            pipeTo({
+              write: (chunk) => writer.write(encoder.encode(chunk)).catch(() => {}),
+              end: () => writer.close().catch(() => {}),
+            });
+          }
+        : (writable: { write: (chunk: string) => void; end: () => void }) => pipeTo(writable);
+    stampPipe(pipe, type === "web" ? "web-stream" : "node-stream");
+
+    renderToStream(document, { nonce }).pipe({
+      write(chunk) {
+        if (shellSent) {
+          if (target) target.write(chunk);
+          else chunks.push(chunk);
+          return;
+        }
+        html += chunk;
+        const shell = /^(?<shell>[\s\S]*?<\/head>[\s\S]*?)<\/body>\s*<\/html>/.exec(html);
+        if (!shell?.groups) return;
+        let shellHtml: string;
+        try {
+          shellHtml = completeShell(shell.groups.shell);
+        } catch (error) {
+          // Solid catches what write() throws and stops rendering, but this promise would never settle
+          reject(error);
+          throw error;
+        }
+        shellSent = true;
+        const headEnd = shellHtml.indexOf("</head>") + "</head>".length;
+        chunks.push(shellHtml.slice(headEnd) + html.slice(shell[0].length));
+        html = "";
+        resolve({ headHtml: shellHtml.slice(0, headEnd), pipe });
+      },
+      end() {
+        ended = true;
+        target?.end();
+        if (!shellSent) reject(new Error("[vike-solid] The HTML stream ended before sending the document's shell"));
+      },
+    });
+  });
+}
+
+// Set by useConfig() and <Head> while rendering the page, i.e. after the document's <head> was rendered
+function insertHeadElements(html: string, pageContext: PageContextServer & PageContextInternal) {
+  pageContext._headAlreadySet = true;
+  const headElementsHtml = [
+    ...ensureArray(pageContext._configFromHook?.Head),
+    ...ensureArray(pageContext._configFromComponent?.Head),
+  ]
+    .filter(isNotNullish)
+    .map((Head) => getHeadElementHtml(Head, pageContext))
+    .join("");
+  const headEnd = html.indexOf("</head>");
+  return html.slice(0, headEnd) + headElementsHtml + html.slice(headEnd);
+}
+
+// Keep only what the client-side applies upon navigation, and remove the rest (HTML-only and/or non-serializable values
+// such as <Head> components). https://github.com/vikejs/vike-vue/issues/233
 function removeServerOnlyConfigFromHook(pageContext: PageContextInternal) {
   const configFromHook = pageContext._configFromHook;
   if (!configFromHook) return;
@@ -64,82 +177,6 @@ function removeServerOnlyConfigFromHook(pageContext: PageContextInternal) {
   if (objectKeys(configFromHook).length === 0) delete pageContext._configFromHook;
 }
 
-async function getPageHtml(pageContext: PageContextServer & PageContextInternal) {
-  let pageHtml: string | ReturnType<typeof dangerouslySkipEscape> | TPipe = "";
-  const userAgent: string | undefined =
-    pageContext.headers?.["user-agent"] ||
-    // TODO/eventually: remove old way of acccessing the User Agent header.
-    // @ts-expect-error Property 'userAgent' does not exist on type
-    pageContext.userAgent;
-
-  if (pageContext.Page) {
-    const nonce = pageContext.cspNonce ?? undefined;
-    const streamSetting = resolveStreamSetting(pageContext);
-    if (userAgent && isBot(userAgent)) {
-      pageHtml = dangerouslySkipEscape(await renderToStream(() => getPageElement(pageContext), { nonce }));
-    } else if (!streamSetting.enable) {
-      pageHtml = dangerouslySkipEscape(renderToString(() => getPageElement(pageContext), { nonce }));
-    } else if (streamSetting.type === "web") {
-      pageHtml = renderToStream(() => getPageElement(pageContext), {
-        nonce,
-        onCompleteShell(info) {
-          pageContext._stream ??= info;
-        },
-      }).pipeTo;
-      stampPipe(pageHtml, "web-stream");
-    } else {
-      pageHtml = renderToStream(() => getPageElement(pageContext), {
-        nonce,
-        onCompleteShell(info) {
-          pageContext._stream ??= info;
-        },
-      }).pipe;
-      stampPipe(pageHtml, "node-stream");
-    }
-  }
-  return pageHtml;
-}
-
-function getHeadHtml(pageContext: PageContextServer & PageContextInternal) {
-  pageContext._headAlreadySet = true;
-
-  const title = getHeadSetting<string | null>("title", pageContext);
-  const favicon = getHeadSetting<string | null>("favicon", pageContext);
-  const description = getHeadSetting<string | null>("description", pageContext);
-  const image = getHeadSetting<string | null>("image", pageContext);
-
-  const titleTags = !title ? "" : escapeInject`<title>${title}</title><meta property="og:title" content="${title}">`;
-  const faviconTag = !favicon ? "" : escapeInject`<link rel="icon" href="${favicon}" />`;
-  const descriptionTags = !description
-    ? ""
-    : escapeInject`<meta name="description" content="${description}"><meta property="og:description" content="${description}">`;
-  const imageTags = !image
-    ? ""
-    : escapeInject`<meta property="og:image" content="${image}"><meta name="twitter:card" content="summary_large_image">`;
-  const viewportTag = dangerouslySkipEscape(getViewportTag(getHeadSetting<Viewport>("viewport", pageContext)));
-
-  const headElementsHtml = dangerouslySkipEscape(
-    [
-      // Added by +Head
-      ...ensureArray(pageContext.config.Head),
-      // Added by useConfig()
-      ...ensureArray(pageContext._configFromHook?.Head),
-    ]
-      .filter((Head) => Head !== null && Head !== undefined)
-      .map((Head) => getHeadElementHtml(Head, pageContext))
-      .join("\n"),
-  );
-
-  const headHtml = escapeInject`
-    ${titleTags}
-    ${viewportTag}
-    ${headElementsHtml}
-    ${faviconTag}
-    ${descriptionTags}
-    ${imageTags}
-  `;
-  return headHtml;
-}
 function getHeadElementHtml(Head: Head, pageContext: PageContextServer): string {
   let headElement: () => JSX.Element;
   if (isElement(Head)) {
@@ -163,7 +200,15 @@ function ensureArray<T>(a: T) {
   return [a];
 }
 
-function getTagAttributes(pageContext: PageContextServer) {
+// Set by useConfig() and <Config> while rendering the page, i.e. after the document's opening tags were rendered
+function setDocumentAttributes(html: string, pageContext: PageContextServer) {
+  const { htmlAttributesString, bodyAttributesString, rootAttributesString } = resolveTagAttributes(pageContext);
+  return html
+    .replace(/^<html>/, () => `<html${htmlAttributesString}>`)
+    .replace('<body><div id="root">', () => `<body${bodyAttributesString}><div${rootAttributesString}>`);
+}
+
+function resolveTagAttributes(pageContext: PageContextServer) {
   let lang = getHeadSetting<string | null>("lang", pageContext);
   // Don't set `lang` to its default value if it's `null` (so that users can set it to `null` in order to remove the default value)
   if (lang === undefined) lang = "en";
@@ -172,30 +217,17 @@ function getTagAttributes(pageContext: PageContextServer) {
   const htmlAttributes = mergeTagAttributesList(getHeadSetting<TagAttributes[]>("htmlAttributes", pageContext));
   const rootAttributes = mergeTagAttributesList(getHeadSetting<TagAttributes[]>("rootAttributes", pageContext));
 
-  const bodyAttributesString = getTagAttributesString(bodyAttributes);
-  const htmlAttributesString = getTagAttributesString({ ...htmlAttributes, lang: lang ?? htmlAttributes.lang });
-  // The root element's `id` is used by onRenderClient(): it's the user's responsibility not to override it.
-  const rootAttributesString = getTagAttributesString({ id: "root", ...rootAttributes });
-
-  return { htmlAttributesString, bodyAttributesString, rootAttributesString };
+  return {
+    htmlAttributesString: getTagAttributesString({ ...htmlAttributes, lang: lang ?? htmlAttributes.lang }),
+    bodyAttributesString: getTagAttributesString(bodyAttributes),
+    // The root element's `id` is used by onRenderClient(): it's the user's responsibility not to override it.
+    rootAttributesString: getTagAttributesString({ id: "root", ...rootAttributes }),
+  };
 }
 function mergeTagAttributesList(tagAttributesList: TagAttributes[] = []) {
   const tagAttributes: TagAttributes = {};
   tagAttributesList.forEach((tagAttrs) => Object.assign(tagAttributes, tagAttrs));
   return tagAttributes;
-}
-
-export type Viewport = "responsive" | number | null;
-function getViewportTag(viewport: Viewport | undefined): string {
-  if (viewport === "responsive" || viewport === undefined) {
-    // `user-scalable=no` isn't recommended anymore:
-    //   - https://stackoverflow.com/questions/22354435/to-user-scalable-no-or-not-to-user-scalable-no/22544312#comment120949420_22544312
-    return '<meta name="viewport" content="width=device-width,initial-scale=1">';
-  }
-  if (typeof viewport === "number") {
-    return `<meta name="viewport" content="width=${viewport}">`;
-  }
-  return "";
 }
 
 type StreamSetting = {

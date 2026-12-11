@@ -2,10 +2,12 @@ import type { PageContext } from "vike/types";
 import { usePageContext, PageContextProvider } from "../hooks/usePageContext.js";
 import { createComponent, createStore, type FlowComponent, type Store } from "solid-js";
 import { dynamic, type JSX } from "@solidjs/web";
+import { HeadSettings } from "./HeadSettings.js";
 
 export function getPageElement(pageContext: Store<PageContext>): JSX.Element {
   const page = (
     <PageContextProvider pageContext={pageContext}>
+      <HeadSettings />
       <Wrapper>
         <Page />
       </Wrapper>

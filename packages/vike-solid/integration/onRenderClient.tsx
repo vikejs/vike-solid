@@ -20,9 +20,9 @@ const onRenderClient: OnRenderClientAsync = async (
   pageContext: PageContextClient & PageContextInternal,
 ): ReturnType<OnRenderClientAsync> => {
   if (!pageContext.isHydration) {
-    // Applied before rendering the page, so that the settings set by useConfig() inside components take precedence (they
-    // are applied while rendering, see useConfig-client.ts)
-    applyHead(pageContext);
+    // Before rendering, so that the `lang` set by useConfig() inside components takes precedence. The other settings are
+    // in Solid's head, see HeadSettings.
+    applyLang(pageContext);
   }
   pageContext._headAlreadySet = true;
 
@@ -48,6 +48,9 @@ const onRenderClient: OnRenderClientAsync = async (
     updatePageContext(pageContext);
   }
 
+  // Solid applies head changes in a microtask, queued by flush(): waiting for it lets the hooks see the new <head>
+  await Promise.resolve();
+
   // Use cases:
   // - Custom user settings: https://vike.dev/head-tags#custom-settings
   // - Testing tools: https://github.com/vikejs/vike-react/issues/95
@@ -70,9 +73,6 @@ function updatePageContext(pageContext: PageContextClient) {
   flush();
 }
 
-function applyHead(pageContext: PageContextClient) {
-  const title = getHeadSetting<string | null>("title", pageContext);
-  const lang = getHeadSetting<string | null>("lang", pageContext);
-  const description = getHeadSetting<string | null>("description", pageContext);
-  applyHeadSettings(title, lang, description);
+function applyLang(pageContext: PageContextClient) {
+  applyHeadSettings(undefined, getHeadSetting<string | null>("lang", pageContext), undefined);
 }

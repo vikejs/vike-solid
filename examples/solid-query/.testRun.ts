@@ -12,16 +12,14 @@ function testRun(cmd: `pnpm run ${"dev" | "preview"}`) {
   const loading = "Loading movies...";
   const titleDefault = "My Vike + Solid App";
   const titleOverriden = "6 Star Wars movies";
-  const titleAsScript = `>document.title = "${titleOverriden}"</script>`;
   const description = partRegex`<meta ${hydrationKey} name="description" content="List of 6 Star Wars movies.">`;
   test("HTML (as user)", async () => {
     const { html, nonce } = await fetchAsUser("/");
     expectNonceOnEveryScript(html, nonce);
     expect(html).toContain(content);
     expect(html).toContain(loading);
-    expect(html).toContain(titleAsScript);
     expect(getTitle(html)).toBe(titleDefault);
-    expect(html.split("<title>").length).toBe(2);
+    expect(html.split("<title").length).toBe(2);
     expect(html).not.toMatch(description);
   });
   test("HTML (as bot)", async () => {
@@ -29,9 +27,8 @@ function testRun(cmd: `pnpm run ${"dev" | "preview"}`) {
     expectNonceOnEveryScript(html, nonce);
     expect(html).toContain(content);
     expect(html).not.toContain(loading);
-    expect(html).not.toContain(titleAsScript);
     expect(getTitle(html)).toBe(titleOverriden);
-    expect(html.split("<title>").length).toBe(2);
+    expect(html.split("<title").length).toBe(2);
     expect(html).toMatch(description);
   });
   test("DOM", async () => {
@@ -40,6 +37,10 @@ function testRun(cmd: `pnpm run ${"dev" | "preview"}`) {
     // Playwright seems to await the HTML stream
     expect(body).not.toContain(loading);
     expect(body).toContain(content);
+    // Set after the shell, so streamed
+    await autoRetry(async () => {
+      expect(await page.title()).toBe(titleOverriden);
+    });
     await testCounter();
     // The first matching button is the server's: a list rendered again on the client would leave it dead
     await autoRetry(
@@ -58,7 +59,7 @@ function expectNonceOnEveryScript(html: string, nonce: string | undefined) {
 }
 
 function getTitle(html: string) {
-  const title = html.match(/<title>(.*?)<\/title>/i)?.[1];
+  const title = html.match(/<title[^>]*>(.*?)<\/title>/i)?.[1];
   return title;
 }
 

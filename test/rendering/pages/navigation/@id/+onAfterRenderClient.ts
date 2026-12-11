@@ -6,5 +6,6 @@ export function onAfterRenderClient(pageContext: PageContextClient) {
   (window as unknown as { onAfterRenderClientResult: unknown }).onAfterRenderClientResult = {
     urlPathname: pageContext.urlPathname,
     title: document.querySelector("h1")?.textContent,
+    documentTitle: document.title,
   };
 }

@@ -228,13 +228,13 @@ function testUrl({
     }
 
     expect(getTitle(html)).toBe(title);
-    expect(html).toMatch(partRegex`<link ${hydrationKey} rel="icon" href="${getAssetUrl("logo.svg")}">`);
+    expect(html).toMatch(partRegex`<link rel="icon" href="${getAssetUrl("logo.svg")}">`);
 
     if (!description) description = "Demo showcasing Vike + Solid";
-    expect(html).toMatch(partRegex`<meta name="description" content="${description}">`);
+    expect(html).toContain(`<meta name="description" content="${description}"`);
 
     if (image) {
-      expect(html).toMatch(partRegex`<meta property="og:image" content="${getAssetUrl("logo-new.svg")}">`);
+      expect(html).toMatch(partRegex`<meta property="og:image" content="${getAssetUrl("logo-new.svg")}"`);
     } else {
       expect(html).not.toContain("og:image");
     }
@@ -253,8 +253,8 @@ function testUseConfig() {
   test("useConfig() HTML", async () => {
     const html = await fetchHtml("/images");
     expect(getTitle(html)).toBe("Image created by Romuald Brillout");
-    expect(html).toContain('<meta name="description" content="Logo created by Romuald Brillout">');
-    expect(html).toContain('<meta property="og:description" content="Logo created by Romuald Brillout">');
+    expect(html).toContain('<meta name="description" content="Logo created by Romuald Brillout"');
+    expect(html).toContain('<meta property="og:description" content="Logo created by Romuald Brillout"');
     expect(html).toMatch(
       partRegex`<script ${hydrationKey} type="application/ld+json">{"@context":"https://schema.org/","contentUrl":{"src":"${getAssetUrl(
         "logo-new.svg",
@@ -349,7 +349,7 @@ async function getMetaContent(selector: string) {
 }
 
 function getTitle(html: string) {
-  const title = html.match(/<title>(.*?)<\/title>/i)?.[1];
+  const title = html.match(/<title[^>]*>(.*?)<\/title>/i)?.[1];
   return title;
 }
 

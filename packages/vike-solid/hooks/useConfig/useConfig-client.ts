@@ -6,6 +6,9 @@ import type { ConfigFromHook } from "../../types/Config.js";
 import { usePageContext } from "../usePageContext.js";
 import { getPageContext } from "vike/getPageContext";
 import { applyHeadSettings } from "../../integration/applyHeadSettings.jsx";
+import { getHeadTags } from "../../integration/getHeadTags.js";
+import { useHead } from "@solidjs/web";
+import { getOwner } from "solid-js";
 
 function useConfig(): (config: ConfigFromHook) => void {
   // Vike hook
@@ -29,5 +32,12 @@ function setPageContextConfigFromHook(config: ConfigFromHook, pageContext: PageC
 
 function applyHead(config: ConfigFromHook) {
   const { title, lang, description } = config;
-  applyHeadSettings(title, lang, description);
+  // Inside a component: in Solid's head, which takes precedence over HeadSettings, and removes the tags along with the component
+  if (getOwner()) {
+    // The others are server-only, see HeadSettings
+    useHead(getHeadTags({ title, description }, { replaceRemoved: true }));
+    applyHeadSettings(undefined, lang, undefined);
+  } else {
+    applyHeadSettings(title, lang, description);
+  }
 }
