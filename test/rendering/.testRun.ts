@@ -77,6 +77,26 @@ function testRenderCases(isProd: boolean) {
     expect(html.split("</html>").length).toBe(2);
   });
 
+  // See /components/Abandoned.tsx
+  test("Client leaving a streamed page: the server render is torn down", async () => {
+    for (const pathname of ["/abandoned", "/abandoned/web"]) {
+      const controller = new AbortController();
+      const response = await fetch(getServerUrl() + pathname, {
+        headers: { ["User-Agent"]: userAgentUser },
+        signal: controller.signal,
+      });
+      await response.body!.getReader().read();
+      controller.abort();
+    }
+    await autoRetry(async () => {
+      const { html } = await fetchPage("/abandoned/status", userAgentUser);
+      expect(html).toContain("node: disposed before its data");
+      expect(html).toContain("web: disposed before its data");
+    });
+    // Solid's dev build reports the teardown
+    if (!isProd) expectLog("[SSR_STREAM_ABANDONED] The response stream was abandoned mid-render (signal)");
+  });
+
   test("Pending async data without streaming: fallback", async () => {
     const { status, html } = await fetchPage("/render-cases/slow", userAgentUser);
     expect(status).toBe(200);
