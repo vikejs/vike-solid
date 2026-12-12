@@ -24,8 +24,6 @@ function testRun(cmd: `pnpm run ${"dev" | "preview"}`) {
 
   testClientOnly();
 
-  testClientOnlyHelper();
-
   testUrl({
     url: "/star-wars",
     title: "6 Star Wars Movies",
@@ -93,29 +91,6 @@ function readServerBuild() {
     .filter((file) => /\.m?js$/.test(file))
     .map((file) => readFileSync(new URL(file, dir), "utf8"))
     .join("\n");
-}
-
-function testClientOnlyHelper() {
-  const url = "/";
-  const textLoading = "Waiting for client-side only component to load";
-
-  test(url + " - clientOnly() (HTML)", async () => {
-    const html = await fetchHtml(url);
-    expect(html).toContain(`${textLoading} (quick)`);
-    expect(html).toContain(`${textLoading} (slow)`);
-    expect(html).not.toContain("<button");
-  });
-
-  test(url + " - clientOnly() (Hydration)", async () => {
-    await page.goto(getServerUrl() + url);
-    await autoRetry(
-      async () => {
-        expect(await page.locator("button").count()).toBe(2);
-        expect(await page.textContent("body")).not.toContain(textLoading);
-      },
-      { timeout: 5 * 1000 },
-    );
-  });
 }
 
 function testNestedLayoutNavigation() {

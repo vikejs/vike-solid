@@ -64,7 +64,6 @@
       "browser": "./dist/components/Head/Head-client.js",
       "default": "./dist/components/Head/Head-server.js"
     },
-    "./clientOnly": "./dist/helpers/clientOnly.js",
     "./ClientOnly": "./dist/components/ClientOnly.js",
     "./__internal/integration/onRenderHtml": "./dist/integration/onRenderHtml.js",
     "./__internal/integration/onRenderClient": "./dist/integration/onRenderClient.js",
@@ -97,9 +96,6 @@
       ],
       "Head": [
         "./dist/components/Head/Head-server.d.ts"
-      ],
-      "clientOnly": [
-        "dist/helpers/clientOnly.d.ts"
       ],
       "ClientOnly": [
         "dist/components/ClientOnly.d.ts"
