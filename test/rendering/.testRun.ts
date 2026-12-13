@@ -103,6 +103,16 @@ function testRenderCases(isProd: boolean) {
     expect(html).toContain(loading);
     expect(html).not.toContain(loaded);
   });
+
+  // The most specific +stream wins, on every request: Vike shares the config between requests
+  test("A page disabling the streaming its parent enables: fallback on every request", async () => {
+    for (let request = 1; request <= 3; request++) {
+      const { status, html } = await fetchPage("/stream-precedence/child", userAgentUser);
+      expect(status).toBe(200);
+      expect(html).toContain(loading);
+      expect(html).not.toContain(loaded);
+    }
+  });
 }
 const userAgentUser = "chrome";
 const userAgentBot = "curl/8.5.0";
