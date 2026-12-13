@@ -333,8 +333,14 @@ async function testCounter() {
   await autoRetry(
     async () => {
       expect(await page.textContent("button")).toBe("Counter 0");
-      await page.click("button");
-      expect(await page.textContent("button")).toContain("Counter 1");
+    },
+    { timeout: 5 * 1000 },
+  );
+  // Clicked once: Solid replays a click made before hydration, so clicking again on retry would count twice
+  await page.click("button");
+  await autoRetry(
+    async () => {
+      expect(await page.textContent("button")).toBe("Counter 1");
     },
     { timeout: 5 * 1000 },
   );
