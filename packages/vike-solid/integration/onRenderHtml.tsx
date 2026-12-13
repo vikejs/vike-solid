@@ -209,8 +209,9 @@ function resolveStreamSetting(pageContext: PageContextServer): StreamSetting {
     type: null,
     enable: null,
   };
-  stream
-    ?.reverse()
+  // Copied: reversing in place would flip Vike's config, which it shares between requests
+  [...(stream ?? [])]
+    .reverse()
     .filter(isNotNullish)
     .forEach((setting) => {
       if (typeof setting === "boolean") {
