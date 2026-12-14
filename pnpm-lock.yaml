@@ -17,8 +17,8 @@ importers:
         specifier: ^2.5.2
         version: 2.5.2
       '@brillout/release-me':
-        specifier: ^0.5.18
-        version: 0.5.18(conventional-commits-filter@5.0.0)
+        specifier: ^0.5.19
+        version: 0.5.19(conventional-commits-filter@5.0.0)
       '@brillout/test-e2e':
         specifier: ^0.6.23
         version: 0.6.23
@@ -930,8 +930,8 @@ packages:
   '@brillout/picocolors@1.0.31':
     resolution: {integrity: sha512-xFCPBefU/AevF8XkwXSd/jIHA0fWw+mZ/gd5x2WOc5ysG7keHnU8m0gwY2Bvq5lvTyjwT4tiyow6fnMoYdmSqw==}
 
-  '@brillout/release-me@0.5.18':
-    resolution: {integrity: sha512-CHg74imbbfihq0/J05mfFTyi6sFBD43kJfyB7P+YRzieEq+KtQX77bbGh4Md57ZxzI+cON+vRJgpLCFY/tmuJQ==}
+  '@brillout/release-me@0.5.19':
+    resolution: {integrity: sha512-8fGRw+TUrg1ouoeZaIed375WQFXvJQEgpMT1rIIoilPSRU6JR8KKC6ulFzwzFsWo5i+990v9jEiYOjSkMHE+tg==}
     hasBin: true
 
   '@brillout/test-e2e@0.6.23':
@@ -3840,7 +3840,7 @@ snapshots:
 
   '@brillout/picocolors@1.0.31': {}
 
-  '@brillout/release-me@0.5.18(conventional-commits-filter@5.0.0)':
+  '@brillout/release-me@0.5.19(conventional-commits-filter@5.0.0)':
     dependencies:
       '@brillout/picocolors': 1.0.31
       commander: 11.1.0
