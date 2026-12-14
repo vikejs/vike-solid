@@ -1,7 +1,9 @@
 export { testRun };
 
+import { readdirSync, readFileSync } from "node:fs";
 import { autoRetry, expect, fetchHtml, getServerUrl, page, partRegex, run, test } from "@brillout/test-e2e";
-const dataHk = partRegex`data-hk="${/[0-9-]+/}"`;
+// Solid 2 writes hydration keys unquoted, as base-36 IDs
+const hydrationKey = partRegex`_hk=${/[0-9A-Za-z]+/}`;
 
 let isProd: boolean;
 
@@ -51,6 +53,10 @@ function testRun(cmd: `pnpm run ${"dev" | "preview"}`) {
   testUseConfig();
 
   testPageNavigation_descriptionUpdate();
+
+  testNestedLayoutNavigation();
+
+  testUseDataNavigation();
 }
 
 function testClientOnly() {
@@ -70,6 +76,65 @@ function testClientOnly() {
     const body = await page.textContent("body");
     expect(body).toContain(textLoaded);
     expect(body).not.toContain(textLoading);
+  });
+
+  if (isProd) {
+    test(url + " - <ClientOnly> children aren't in the server build", async () => {
+      expect(readServerBuild()).not.toContain(textLoaded);
+    });
+  }
+}
+
+function readServerBuild() {
+  const dir = new URL("./dist/server/", import.meta.url);
+  return readdirSync(dir, { recursive: true, encoding: "utf8" })
+    .filter((file) => /\.m?js$/.test(file))
+    .map((file) => readFileSync(new URL(file, dir), "utf8"))
+    .join("\n");
+}
+
+function testNestedLayoutNavigation() {
+  test("Nested layout keeps its state upon client-side navigation", async () => {
+    await page.goto(getServerUrl() + "/starship");
+    await testCounter();
+    await page.click('a:has-text("Reviews")');
+    await autoRetry(async () => {
+      expect(await page.textContent("h2")).toBe("Reviews");
+    });
+    expect(await page.textContent("button")).toBe("Counter 1");
+    // Same number of layouts, different nested layout
+    await page.click('a:has-text("Nested Layout 2")');
+    await autoRetry(async () => {
+      expect(await page.textContent("h1")).toBe("Star Dust ✨");
+    });
+    expect(await page.textContent("button")).toBe("Counter 0");
+    await ensureWasClientSideRouted("/pages/starship");
+  });
+}
+
+// https://github.com/vikejs/vike-solid/issues/114
+function testUseDataNavigation() {
+  test("useData() upon client-side navigation within the same page", async () => {
+    await page.goto(getServerUrl() + "/");
+    await testCounter();
+    await page.click('a:has-text("Data Fetching")');
+    await page.click('a:has-text("A New Hope")');
+    await autoRetry(async () => {
+      expect(await page.textContent("h1")).toBe("A New Hope");
+    });
+    // The movie pages don't link to each other
+    await page.evaluate(() => {
+      const link = document.createElement("a");
+      link.href = "/star-wars/3";
+      link.id = "test-link";
+      link.textContent = "Return of the Jedi";
+      document.body.appendChild(link);
+    });
+    await page.click("#test-link");
+    await autoRetry(async () => {
+      expect(await page.textContent("h1")).toBe("Return of the Jedi");
+    });
+    await ensureWasClientSideRouted("/pages/index");
   });
 }
 
@@ -138,13 +203,13 @@ function testUrl({
     }
 
     expect(getTitle(html)).toBe(title);
-    expect(html).toMatch(partRegex`<link ${dataHk} rel="icon" href="${getAssetUrl("logo.svg")}">`);
+    expect(html).toMatch(partRegex`<link rel="icon" href="${getAssetUrl("logo.svg")}">`);
 
     if (!description) description = "Demo showcasing Vike + Solid";
-    expect(html).toMatch(partRegex`<meta name="description" content="${description}">`);
+    expect(html).toContain(`<meta name="description" content="${description}"`);
 
     if (image) {
-      expect(html).toMatch(partRegex`<meta property="og:image" content="${getAssetUrl("logo-new.svg")}">`);
+      expect(html).toMatch(partRegex`<meta property="og:image" content="${getAssetUrl("logo-new.svg")}"`);
     } else {
       expect(html).not.toContain("og:image");
     }
@@ -163,15 +228,15 @@ function testUseConfig() {
   test("useConfig() HTML", async () => {
     const html = await fetchHtml("/images");
     expect(getTitle(html)).toBe("Image created by Romuald Brillout");
-    expect(html).toContain('<meta name="description" content="Logo created by Romuald Brillout">');
-    expect(html).toContain('<meta property="og:description" content="Logo created by Romuald Brillout">');
+    expect(html).toContain('<meta name="description" content="Logo created by Romuald Brillout"');
+    expect(html).toContain('<meta property="og:description" content="Logo created by Romuald Brillout"');
     expect(html).toMatch(
-      partRegex`<script ${dataHk} type="application/ld+json">{"@context":"https://schema.org/","contentUrl":{"src":"${getAssetUrl(
+      partRegex`<script ${hydrationKey} type="application/ld+json">{"@context":"https://schema.org/","contentUrl":{"src":"${getAssetUrl(
         "logo-new.svg",
       )}"},"creator":{"@type":"Person","name":"brillout"}}</script>`,
     );
     expect(html).toMatch(
-      partRegex`<script ${dataHk} type="application/ld+json">{"@context":"https://schema.org/","contentUrl":{"src":"${getAssetUrl(
+      partRegex`<script ${hydrationKey} type="application/ld+json">{"@context":"https://schema.org/","contentUrl":{"src":"${getAssetUrl(
         "logo.svg",
       )}"},"creator":{"@type":"Person","name":"Romuald Brillout"}}</script>`,
     );
@@ -259,7 +324,7 @@ async function getMetaContent(selector: string) {
 }
 
 function getTitle(html: string) {
-  const title = html.match(/<title>(.*?)<\/title>/i)?.[1];
+  const title = html.match(/<title[^>]*>(.*?)<\/title>/i)?.[1];
   return title;
 }
 
@@ -268,8 +333,14 @@ async function testCounter() {
   await autoRetry(
     async () => {
       expect(await page.textContent("button")).toBe("Counter 0");
-      await page.click("button");
-      expect(await page.textContent("button")).toContain("Counter 1");
+    },
+    { timeout: 5 * 1000 },
+  );
+  // Clicked once: Solid replays a click made before hydration, so clicking again on retry would count twice
+  await page.click("button");
+  await autoRetry(
+    async () => {
+      expect(await page.textContent("button")).toBe("Counter 1");
     },
     { timeout: 5 * 1000 },
   );

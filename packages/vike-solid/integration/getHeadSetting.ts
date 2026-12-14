@@ -13,14 +13,16 @@ function getHeadSetting<T>(
   configName: keyof ConfigFromHookResolved,
   pageContext: PageContext & PageContextInternal,
 ): undefined | T {
-  // Set by useConfig()
-  const valFromUseConfig = pageContext._configFromHook?.[configName];
+  // Set by useConfig(): in a component, it takes precedence over a Vike hook
+  const valFromHook = pageContext._configFromHook?.[configName];
+  const valFromComponent = pageContext._configFromComponent?.[configName];
   // Set by +configName.js
   const valFromConfig = pageContext.config[configName];
 
   const getCallable = (val: unknown) => (isCallable(val) ? val(pageContext) : val);
   if (!includes(configsCumulative, configName)) {
-    if (valFromUseConfig !== undefined) return valFromUseConfig as any;
+    if (valFromComponent !== undefined) return valFromComponent as any;
+    if (valFromHook !== undefined) return valFromHook as any;
     return getCallable(valFromConfig) as any;
   } else {
     // Sorted by increasing precedence: the values set by Vike extensions come first, then the app's values (the most
@@ -30,7 +32,8 @@ function getHeadSetting<T>(
       // pageContext.config[configName] is sorted by decreasing precedence (the most specific value first, the values set
       // by Vike extensions last) => we reverse it. (We copy the list first: pageContext.config is shared.)
       ...[...((valFromConfig as any) ?? [])].reverse().map(getCallable),
-      ...((valFromUseConfig as any) ?? []),
+      ...((valFromHook as any) ?? []),
+      ...((valFromComponent as any) ?? []),
     ] as any;
   }
 }

@@ -1,18 +1,11 @@
 import type { Config } from "vike/types";
 import { ssrEffect } from "./integration/ssrEffect.js";
+import { pluginClientOnly } from "./vite/pluginClientOnly.js";
 
 export default {
   name: "vike-solid",
   require: {
-    vike: ">=0.5.0",
-  },
-
-  vite: {
-    ssr: {
-      optimizeDeps: {
-        include: ["solid-js/web"],
-      },
-    },
+    vike: ">=0.5.1",
   },
 
   // https://vike.dev/onRenderHtml
@@ -26,18 +19,12 @@ export default {
 
   passToClient: ["_configFromHook"],
 
-  staticReplace: [
-    {
-      env: "server",
-      filter: "vike-solid/ClientOnly",
-      type: "call",
-      match: {
-        function: "import:solid-js/web:createComponent",
-        args: { 0: "import:vike-solid/ClientOnly:ClientOnly" },
-      },
-      remove: { arg: 1, prop: "children" },
+  vite: {
+    optimizeDeps: {
+      include: ["solid-js", "@solidjs/web", "vike-solid/__internal/integration/onRenderClient"],
     },
-  ],
+    plugins: [pluginClientOnly()],
+  },
 
   // https://vike.dev/meta
   meta: {

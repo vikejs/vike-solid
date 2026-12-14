@@ -2,6 +2,7 @@ export { Config };
 
 import { useConfig } from "../../hooks/useConfig/useConfig-server.js";
 import type { ConfigFromHook } from "../../types/Config.js";
+import { untrack } from "solid-js";
 
 /**
  * Set configurations inside Solid components.
@@ -10,6 +11,6 @@ import type { ConfigFromHook } from "../../types/Config.js";
  */
 function Config(props: ConfigFromHook): null {
   const config = useConfig();
-  config(props);
+  untrack(() => config(props));
   return null;
 }

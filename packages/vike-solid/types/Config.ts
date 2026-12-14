@@ -1,8 +1,9 @@
 import type { PageContextServer, PageContext, PageContextClient, ImportString } from "vike/types";
 import type { TagAttributes } from "../utils/getTagAttributesString";
-import type { Viewport } from "../integration/onRenderHtml";
+import type { Viewport } from "../integration/getHeadTags";
 import type { ConfigsCumulative } from "../hooks/useConfig/configsCumulative";
-import type { Component, JSX } from "solid-js";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 // https://vike.dev/meta#typescript
 declare global {
@@ -219,4 +220,3 @@ export type ConfigFromHook = PickWithoutGetter<
 >;
 export type ConfigFromHookResolved = Omit<ConfigFromHook, ConfigsCumulative> &
   Pick<Vike.ConfigResolved, ConfigsCumulative>;
-export type Stream = { write: (v: string) => void };

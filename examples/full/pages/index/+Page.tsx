@@ -1,18 +1,10 @@
 export { Page };
 
-import { clientOnly } from "vike-solid/clientOnly";
 import { ClientOnly } from "vike-solid/ClientOnly";
 import { Config } from "vike-solid/Config";
 import image from "../../assets/logo-new.svg";
+import { Counter } from "../../components/Counter";
 import ClientOnlyComponent from "./ClientOnlyComponent";
-
-const ClientOnlyCounter = clientOnly(() => import("../../components/Counter"));
-const ClientOnlyCounterSlow = clientOnly(async () => {
-  // Wasting time to show the fallback
-  await new Promise((resolve) => setTimeout(resolve, 2000));
-
-  return import("../../components/Counter");
-});
 
 function Page() {
   return (
@@ -22,13 +14,8 @@ function Page() {
       This page is:
       <ul>
         <li>Rendered to HTML.</li>
-
         <li>
-          <ClientOnlyCounter fallback={<>Waiting for client-side only component to load (quick)</>} />
-        </li>
-
-        <li>
-          <ClientOnlyCounterSlow fallback={<>Waiting for client-side only component to load (slow)</>} />
+          Interactive. <Counter />
         </li>
 
         <ClientOnly fallback={<li>Loading client-only component...</li>}>

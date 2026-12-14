@@ -48,19 +48,15 @@ function processOptions(options) {
     // sourcemap: true,
   };
 
-  const ssrOptions = ssr
-    ? {
-        generate: "ssr",
-        hydratable: true,
-      }
-    : {
-        generate: "dom",
-        hydratable: true,
-      };
+  const solidPluginOptions = {
+    moduleName: "@solidjs/web",
+    generate: ssr ? "ssr" : "dom",
+    hydratable: true,
+  };
 
   return {
     input: src,
-    external: ["solid-js", "solid-js/web", "solid-js/store", "path", "express", "stream", ...external],
+    external: ["solid-js", "@solidjs/web", "path", "express", "stream", ...external],
     output,
     plugins: [
       babel({
@@ -69,17 +65,8 @@ function processOptions(options) {
         parserOpts: {
           plugins: ["jsx"],
         },
-        presets: [
-          [
-            "solid",
-            {
-              ...solidOptions,
-              ...ssrOptions,
-            },
-          ],
-          "@babel/preset-typescript",
-          ["@babel/preset-env", { targets: babelTargets }],
-        ],
+        plugins: [["@solidjs/babel-plugin", { ...solidPluginOptions, ...solidOptions }]],
+        presets: ["@babel/preset-typescript", ["@babel/preset-env", { targets: babelTargets }]],
         ...babelOptions,
       }),
       ssr
